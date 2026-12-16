@@ -738,6 +738,83 @@ input:focus-visible {
 	color: var(--bt-muted);
 }
 
+/* Arsip dan hasil pencarian */
+.bt-listing {
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+}
+
+.bt-listing-header {
+	padding-bottom: 12px;
+	border-bottom: 2px solid var(--bt-border);
+}
+
+.bt-listing-title {
+	margin: 0;
+	font-size: clamp(1.5rem, 3vw, 2rem);
+	font-weight: 800;
+	line-height: 1.2;
+	overflow-wrap: anywhere;
+}
+
+.bt-listing-description {
+	margin-top: 8px;
+	color: var(--bt-muted);
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.bt-listing-description > :last-child {
+	margin-bottom: 0;
+}
+
+.bt-listing-pagination .navigation.pagination {
+	margin: 0;
+}
+
+.bt-listing-pagination .nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.bt-listing-pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 40px;
+	min-height: 40px;
+	padding: 6px 10px;
+	border: 1px solid var(--bt-border);
+	border-radius: 6px;
+	background: var(--bt-surface);
+	color: var(--bt-ink);
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.bt-listing-pagination a.page-numbers:hover,
+.bt-listing-pagination .page-numbers.current {
+	border-color: var(--bt-red);
+	background: var(--bt-red);
+	color: #ffffff;
+}
+
+.bt-listing-search {
+	max-width: 520px;
+	margin: 18px auto 0;
+}
+
+.bt-listing-search .bt-search-input {
+	min-width: 0;
+}
+
+.bt-listing-search .bt-search-submit {
+	flex-shrink: 0;
+}
+
 /* Responsif untuk layar HP mulai 360px */
 @media (max-width: 960px) {
 	.bt-headline-grid,

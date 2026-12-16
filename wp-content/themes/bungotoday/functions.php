@@ -255,6 +255,23 @@ function bungotoday_home_sidebar_layout( $layout ) {
 add_filter( 'generate_sidebar_layout', 'bungotoday_home_sidebar_layout' );
 
 /**
+ * Mengurutkan arsip kategori, tag, dan hasil pencarian terbaru lebih dahulu.
+ *
+ * @param WP_Query $query Query WordPress saat ini.
+ */
+function bungotoday_order_public_listing_queries( $query ) {
+	if ( is_admin() || ! $query->is_main_query() ) {
+		return;
+	}
+
+	if ( $query->is_category() || $query->is_tag() || $query->is_search() ) {
+		$query->set( 'orderby', 'date' );
+		$query->set( 'order', 'DESC' );
+	}
+}
+add_action( 'pre_get_posts', 'bungotoday_order_public_listing_queries' );
+
+/**
  * Mengambil kategori utama dari suatu artikel.
  *
  * @param int $post_id ID artikel.
