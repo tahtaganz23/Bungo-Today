@@ -70,6 +70,85 @@ function bungotoday_core_register_headline_metabox() {
 add_action( 'add_meta_boxes', 'bungotoday_core_register_headline_metabox' );
 
 /**
+ * Mendaftarkan meta box sumber foto untuk artikel.
+ */
+function bungotoday_core_register_photo_source_metabox() {
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		return;
+	}
+
+	add_meta_box(
+		'bungotoday_photo_source_box',
+		__( 'Sumber Foto', 'bungotoday-core' ),
+		'bungotoday_core_render_photo_source_metabox',
+		'post',
+		'side',
+		'default'
+	);
+}
+add_action( 'add_meta_boxes', 'bungotoday_core_register_photo_source_metabox' );
+
+/**
+ * Menampilkan field sumber foto.
+ *
+ * @param WP_Post $post Objek artikel saat ini.
+ */
+function bungotoday_core_render_photo_source_metabox( $post ) {
+	wp_nonce_field( 'bungotoday_photo_source_save', 'bungotoday_photo_source_nonce' );
+	$photo_source = get_post_meta( $post->ID, '_bungotoday_photo_source', true );
+	?>
+	<label for="bungotoday_photo_source">
+		<?php esc_html_e( 'Cantumkan pemilik atau asal foto.', 'bungotoday-core' ); ?>
+	</label>
+	<input
+		type="text"
+		id="bungotoday_photo_source"
+		name="bungotoday_photo_source"
+		class="widefat"
+		value="<?php echo esc_attr( $photo_source ); ?>"
+		maxlength="255"
+	/>
+	<?php
+}
+
+/**
+ * Menyimpan sumber foto dengan pemeriksaan nonce dan hak akses.
+ *
+ * @param int $post_id ID artikel yang disimpan.
+ */
+function bungotoday_core_save_photo_source_metabox( $post_id ) {
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+	if ( wp_is_post_revision( $post_id ) ) {
+		return;
+	}
+	if ( ! isset( $_POST['bungotoday_photo_source_nonce'] ) ) {
+		return;
+	}
+
+	$nonce = sanitize_text_field( wp_unslash( $_POST['bungotoday_photo_source_nonce'] ) );
+	if ( ! wp_verify_nonce( $nonce, 'bungotoday_photo_source_save' ) ) {
+		return;
+	}
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$photo_source = isset( $_POST['bungotoday_photo_source'] )
+		? sanitize_text_field( wp_unslash( $_POST['bungotoday_photo_source'] ) )
+		: '';
+
+	if ( '' === $photo_source ) {
+		delete_post_meta( $post_id, '_bungotoday_photo_source' );
+		return;
+	}
+
+	update_post_meta( $post_id, '_bungotoday_photo_source', $photo_source );
+}
+add_action( 'save_post_post', 'bungotoday_core_save_photo_source_metabox' );
+
+/**
  * Menampilkan isi meta box Headline Beranda.
  *
  * @param WP_Post $post Objek artikel saat ini.

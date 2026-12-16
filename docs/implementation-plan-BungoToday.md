@@ -39,7 +39,7 @@ bungotoday/
 ## Fase 2: Halaman publik (1–2 minggu)
 - [ ] Header, menu, footer
 - [ ] Beranda dan pilihan headline oleh editor (F01, A05)
-- [ ] Halaman artikel dan tombol bagikan (F02, F05)
+- [x] Halaman artikel dan tombol bagikan (F02, F05)
 - [ ] Kategori, tag, pencarian (F03, F04)
 - [ ] Halaman statis (F06)
 - [ ] Slot iklan (F07)
