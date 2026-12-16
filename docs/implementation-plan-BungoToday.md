@@ -47,7 +47,7 @@ bungotoday/
 **Uji:** setiap halaman rapi di lebar 360 px dan desktop, termasuk saat konten kosong atau judul panjang.
 
 ## Fase 3: Fitur admin (3–4 hari)
-- [ ] Jadwal terbit dan pratinjau (A01)
+- [x] Jadwal terbit dan pratinjau (A01) - Editor/Admin dapat menjadwalkan dan mempratinjau; Reporter ditolak saat mencoba menjadwalkan/menerbitkan.
 - [ ] Kompres gambar, wajib isi sumber foto (A03)
 - [ ] Catatan ralat pada artikel (A06)
 
