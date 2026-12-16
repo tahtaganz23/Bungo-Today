@@ -49,3 +49,280 @@ function bungotoday_core_maybe_configure_roles() {
 	}
 }
 add_action( 'init', 'bungotoday_core_maybe_configure_roles' );
+
+/**
+ * Mendaftarkan meta box pilihan Headline Beranda khusus Editor dan Admin.
+ */
+function bungotoday_core_register_headline_metabox() {
+	if ( ! current_user_can( 'edit_others_posts' ) ) {
+		return;
+	}
+
+	add_meta_box(
+		'bungotoday_headline_box',
+		__( 'Headline Beranda', 'bungotoday-core' ),
+		'bungotoday_core_render_headline_metabox',
+		'post',
+		'side',
+		'high'
+	);
+}
+add_action( 'add_meta_boxes', 'bungotoday_core_register_headline_metabox' );
+
+/**
+ * Menampilkan isi meta box Headline Beranda.
+ *
+ * @param WP_Post $post Objek artikel saat ini.
+ */
+function bungotoday_core_render_headline_metabox( $post ) {
+	wp_nonce_field( 'bungotoday_headline_save', 'bungotoday_headline_nonce' );
+	$is_headline = '1' === get_post_meta( $post->ID, '_bungotoday_is_headline', true );
+	?>
+	<label for="bungotoday_is_headline">
+		<input
+			type="checkbox"
+			id="bungotoday_is_headline"
+			name="bungotoday_is_headline"
+			value="1"
+			<?php checked( $is_headline ); ?>
+		/>
+		<?php esc_html_e( 'Tampilkan sebagai Headline Beranda', 'bungotoday-core' ); ?>
+	</label>
+	<p class="description">
+		<?php esc_html_e( 'Hanya Editor atau Admin yang dapat memilih berita headline.', 'bungotoday-core' ); ?>
+	</p>
+	<?php
+}
+
+/**
+ * Menyimpan pilihan Headline Beranda dengan pemeriksaan nonce dan hak akses Editor.
+ *
+ * @param int $post_id ID artikel yang disimpan.
+ */
+function bungotoday_core_save_headline_metabox( $post_id ) {
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+	if ( wp_is_post_revision( $post_id ) ) {
+		return;
+	}
+	if ( ! isset( $_POST['bungotoday_headline_nonce'] ) ) {
+		return;
+	}
+
+	$nonce = sanitize_text_field( wp_unslash( $_POST['bungotoday_headline_nonce'] ) );
+	if ( ! wp_verify_nonce( $nonce, 'bungotoday_headline_save' ) ) {
+		return;
+	}
+	if ( ! current_user_can( 'edit_others_posts' ) || ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$is_headline = isset( $_POST['bungotoday_is_headline'] )
+		? sanitize_text_field( wp_unslash( $_POST['bungotoday_is_headline'] ) )
+		: '';
+
+	if ( '1' === $is_headline ) {
+		update_post_meta( $post_id, '_bungotoday_is_headline', '1' );
+	} else {
+		delete_post_meta( $post_id, '_bungotoday_is_headline' );
+	}
+}
+add_action( 'save_post_post', 'bungotoday_core_save_headline_metabox' );
+
+/**
+ * Menambahkan kolom status Headline di daftar artikel admin.
+ *
+ * @param array $columns Kolom daftar post.
+ * @return array
+ */
+function bungotoday_core_add_headline_column( $columns ) {
+	$columns['bungotoday_headline'] = __( 'Headline', 'bungotoday-core' );
+	return $columns;
+}
+add_filter( 'manage_post_posts_columns', 'bungotoday_core_add_headline_column' );
+
+/**
+ * Mengisi nilai kolom status Headline di daftar artikel admin.
+ *
+ * @param string $column  Nama kolom.
+ * @param int    $post_id ID artikel.
+ */
+function bungotoday_core_render_headline_column( $column, $post_id ) {
+	if ( 'bungotoday_headline' !== $column ) {
+		return;
+	}
+	if ( '1' === get_post_meta( $post_id, '_bungotoday_is_headline', true ) ) {
+		echo '<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#fef2f2;color:#b91c1c;font-weight:600;font-size:12px;">' . esc_html__( 'Headline', 'bungotoday-core' ) . '</span>';
+	} else {
+		echo '&mdash;';
+	}
+}
+add_action( 'manage_post_posts_custom_column', 'bungotoday_core_render_headline_column', 10, 2 );
+
+/**
+ * Mencatat jumlah baca artikel tunggal untuk daftar berita Terpopuler.
+ */
+function bungotoday_core_track_post_view() {
+	if ( is_admin() || ! is_singular( 'post' ) || is_preview() ) {
+		return;
+	}
+
+	$post_id = get_queried_object_id();
+	if ( $post_id <= 0 ) {
+		return;
+	}
+
+	$views = (int) get_post_meta( $post_id, '_bungotoday_views', true );
+	update_post_meta( $post_id, '_bungotoday_views', $views + 1 );
+}
+add_action( 'template_redirect', 'bungotoday_core_track_post_view' );
+
+/**
+ * Menjalankan query berita terbit dengan argumen standar.
+ *
+ * @param array $args Argumen WP_Query tambahan.
+ * @return WP_Post[]
+ */
+function bungotoday_core_query_posts( $args ) {
+	$defaults = array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+	);
+	$query = new WP_Query( wp_parse_args( $args, $defaults ) );
+	return $query->posts;
+}
+
+/**
+ * Mengisi sisa daftar berita hingga jumlah target dari berita terbaru.
+ *
+ * @param WP_Post[] $posts        Daftar berita awal.
+ * @param int       $target_count Jumlah maksimal berita.
+ * @return WP_Post[]
+ */
+function bungotoday_core_fill_with_latest( $posts, $target_count ) {
+	$remaining = (int) $target_count - count( $posts );
+	if ( $remaining <= 0 ) {
+		return array_slice( $posts, 0, $target_count );
+	}
+
+	$exclude_ids = wp_list_pluck( $posts, 'ID' );
+	$fallback    = bungotoday_core_query_posts(
+		array(
+			'posts_per_page' => $remaining,
+			'post__not_in'   => $exclude_ids,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+		)
+	);
+
+	return array_merge( $posts, $fallback );
+}
+
+/**
+ * Mengambil berita headline pilihan Editor (otomatis dilengkapi berita terbaru).
+ *
+ * @param int $limit Jumlah headline yang diambil.
+ * @return WP_Post[]
+ */
+function bungotoday_core_get_headline_posts( $limit = 4 ) {
+	$headlines = bungotoday_core_query_posts(
+		array(
+			'posts_per_page' => $limit,
+			'meta_key'       => '_bungotoday_is_headline',
+			'meta_value'     => '1',
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+		)
+	);
+
+	return bungotoday_core_fill_with_latest( $headlines, $limit );
+}
+
+/**
+ * Mengambil berita terbaru untuk beranda.
+ *
+ * @param int   $limit       Jumlah berita.
+ * @param int[] $exclude_ids ID berita yang sudah tampil di headline.
+ * @return WP_Post[]
+ */
+function bungotoday_core_get_latest_posts( $limit = 6, $exclude_ids = array() ) {
+	$posts = bungotoday_core_query_posts(
+		array(
+			'posts_per_page' => $limit,
+			'post__not_in'   => array_map( 'absint', $exclude_ids ),
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+		)
+	);
+
+	// Jika berita masih sedikit, izinkan mengisi dari berita yang tersedia agar beranda tidak kosong.
+	if ( empty( $posts ) && ! empty( $exclude_ids ) ) {
+		return bungotoday_core_query_posts(
+			array(
+				'posts_per_page' => $limit,
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+			)
+		);
+	}
+
+	return $posts;
+}
+
+/**
+ * Mengambil daftar berita terpopuler berdasarkan jumlah baca.
+ *
+ * @param int $limit Jumlah berita terpopuler.
+ * @return WP_Post[]
+ */
+function bungotoday_core_get_popular_posts( $limit = 5 ) {
+	$popular = bungotoday_core_query_posts(
+		array(
+			'posts_per_page' => $limit,
+			'meta_key'       => '_bungotoday_views',
+			'orderby'        => array(
+				'meta_value_num' => 'DESC',
+				'date'           => 'DESC',
+			),
+		)
+	);
+
+	return bungotoday_core_fill_with_latest( $popular, $limit );
+}
+
+/**
+ * Mengambil blok berita per kategori sesuai daftar kanal PRD.
+ *
+ * @param int $posts_per_cat Jumlah berita per kategori.
+ * @return array[] Daftar array berisi 'category' (WP_Term) dan 'posts' (WP_Post[]).
+ */
+function bungotoday_core_get_category_blocks( $posts_per_cat = 4 ) {
+	$slugs  = array( 'daerah', 'pemerintahan', 'ekonomi', 'hukum', 'pendidikan', 'olahraga', 'budaya' );
+	$blocks = array();
+
+	foreach ( $slugs as $slug ) {
+		$term = get_term_by( 'slug', $slug, 'category' );
+		if ( ! ( $term instanceof WP_Term ) ) {
+			continue;
+		}
+
+		$posts = bungotoday_core_query_posts(
+			array(
+				'posts_per_page' => $posts_per_cat,
+				'cat'            => $term->term_id,
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+			)
+		);
+
+		$blocks[] = array(
+			'category' => $term,
+			'posts'    => $posts,
+		);
+	}
+
+	return $blocks;
+}

@@ -239,3 +239,68 @@ function bungotoday_copyright() {
 	);
 }
 add_filter( 'generate_copyright', 'bungotoday_copyright' );
+
+/**
+ * Menggunakan tata letak lebar penuh di beranda agar grid Berita Terbaru dan Terpopuler rapi.
+ *
+ * @param string $layout Tata letak sidebar GeneratePress.
+ * @return string
+ */
+function bungotoday_home_sidebar_layout( $layout ) {
+	if ( is_home() ) {
+		return 'no-sidebar';
+	}
+	return $layout;
+}
+add_filter( 'generate_sidebar_layout', 'bungotoday_home_sidebar_layout' );
+
+/**
+ * Mengambil kategori utama dari suatu artikel.
+ *
+ * @param int $post_id ID artikel.
+ * @return WP_Term|null
+ */
+function bungotoday_get_primary_category( $post_id ) {
+	$categories = get_the_category( $post_id );
+	if ( empty( $categories ) || is_wp_error( $categories ) ) {
+		return null;
+	}
+	return $categories[0];
+}
+
+/**
+ * Menampilkan gambar unggulan artikel atau placeholder rapi jika belum ada gambar.
+ *
+ * @param int    $post_id ID artikel.
+ * @param string $size    Ukuran gambar WordPress.
+ */
+function bungotoday_render_post_thumb( $post_id, $size = 'medium_large' ) {
+	if ( has_post_thumbnail( $post_id ) ) {
+		echo get_the_post_thumbnail(
+			$post_id,
+			$size,
+			array(
+				'class'   => 'bt-card-img',
+				'loading' => 'lazy',
+			)
+		);
+		return;
+	}
+	?>
+	<span class="bt-thumb-placeholder" aria-hidden="true">
+		<span>BT</span>
+	</span>
+	<?php
+}
+
+/**
+ * Mengambil ringkasan singkat artikel yang aman ditampilkan di kartu beranda.
+ *
+ * @param WP_Post $post       Objek artikel.
+ * @param int     $word_limit Batas jumlah kata.
+ * @return string
+ */
+function bungotoday_get_short_excerpt( $post, $word_limit = 20 ) {
+	$raw = has_excerpt( $post ) ? $post->post_excerpt : $post->post_content;
+	return wp_trim_words( wp_strip_all_tags( strip_shortcodes( $raw ) ), $word_limit, '&hellip;' );
+}
