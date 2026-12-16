@@ -255,6 +255,21 @@ function bungotoday_home_sidebar_layout( $layout ) {
 add_filter( 'generate_sidebar_layout', 'bungotoday_home_sidebar_layout' );
 
 /**
+ * Menggunakan tata letak lebar penuh pada halaman statis.
+ *
+ * @param string $layout Tata letak sidebar GeneratePress.
+ * @return string
+ */
+function bungotoday_page_sidebar_layout( $layout ) {
+	if ( is_page() ) {
+		return 'no-sidebar';
+	}
+
+	return $layout;
+}
+add_filter( 'generate_sidebar_layout', 'bungotoday_page_sidebar_layout' );
+
+/**
  * Mengurutkan arsip kategori, tag, dan hasil pencarian terbaru lebih dahulu.
  *
  * @param WP_Query $query Query WordPress saat ini.

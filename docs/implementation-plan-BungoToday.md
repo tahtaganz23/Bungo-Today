@@ -41,7 +41,7 @@ bungotoday/
 - [ ] Beranda dan pilihan headline oleh editor (F01, A05)
 - [x] Halaman artikel dan tombol bagikan (F02, F05)
 - [ ] Kategori, tag, pencarian (F03, F04)
-- [ ] Halaman statis (F06)
+- [ ] Halaman statis (F06) - Tiga halaman publik selesai; Pedoman Media Siber dan Kebijakan Privasi menunggu tinjauan sebelum dipublikasikan.
 - [ ] Slot iklan (F07)
 
 **Uji:** setiap halaman rapi di lebar 360 px dan desktop, termasuk saat konten kosong atau judul panjang.
