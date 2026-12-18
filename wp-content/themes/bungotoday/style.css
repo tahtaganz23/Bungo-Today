@@ -892,6 +892,29 @@ input:focus-visible {
 	margin-bottom: 22px;
 }
 
+.bt-article-correction {
+	margin: 0 0 24px;
+	padding: 16px 18px;
+	border-left: 4px solid var(--bt-red);
+	border-radius: 0 var(--bt-radius) var(--bt-radius) 0;
+	background: #fff7f5;
+	color: var(--bt-ink);
+}
+
+.bt-article-correction h2 {
+	margin: 0 0 6px;
+	color: var(--bt-red-dark);
+	font-size: 16px;
+	font-weight: 800;
+}
+
+.bt-article-correction p {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.65;
+	overflow-wrap: anywhere;
+}
+
 .bt-article-categories {
 	display: flex;
 	flex-wrap: wrap;

@@ -26,6 +26,7 @@ get_header();
 				$categories    = get_the_category( $post_id );
 				$author        = get_the_author_meta( 'display_name', $post->post_author );
 				$photo_source  = get_post_meta( $post_id, '_bungotoday_photo_source', true );
+				$correction    = get_post_meta( $post_id, '_bungotoday_correction', true );
 				$thumbnail_id  = get_post_thumbnail_id( $post_id );
 				$image_caption = $thumbnail_id ? wp_get_attachment_caption( $thumbnail_id ) : '';
 				$permalink     = get_permalink( $post );
@@ -93,6 +94,13 @@ get_header();
 							<?php endif; ?>
 						</div>
 					</header>
+
+					<?php if ( '' !== trim( (string) $correction ) ) : ?>
+						<aside class="bt-article-correction" aria-labelledby="bt-article-correction-title">
+							<h2 id="bt-article-correction-title"><?php esc_html_e( 'Ralat', 'bungotoday' ); ?></h2>
+							<p><?php echo nl2br( esc_html( $correction ) ); ?></p>
+						</aside>
+					<?php endif; ?>
 
 					<?php if ( has_post_thumbnail( $post_id ) ) : ?>
 						<figure class="bt-article-figure">

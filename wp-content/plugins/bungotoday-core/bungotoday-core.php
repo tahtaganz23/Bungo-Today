@@ -151,6 +151,80 @@ function bungotoday_core_save_photo_source_metabox( $post_id ) {
 add_action( 'save_post_post', 'bungotoday_core_save_photo_source_metabox' );
 
 /**
+ * Mendaftarkan meta box catatan ralat khusus Editor dan Admin.
+ */
+function bungotoday_core_register_correction_metabox() {
+	if ( ! current_user_can( 'edit_others_posts' ) ) {
+		return;
+	}
+
+	add_meta_box(
+		'bungotoday_correction_box',
+		__( 'Catatan Ralat', 'bungotoday-core' ),
+		'bungotoday_core_render_correction_metabox',
+		'post',
+		'normal',
+		'default'
+	);
+}
+add_action( 'add_meta_boxes', 'bungotoday_core_register_correction_metabox' );
+
+/**
+ * Menampilkan field catatan ralat.
+ *
+ * @param WP_Post $post Artikel yang sedang disunting.
+ */
+function bungotoday_core_render_correction_metabox( $post ) {
+	wp_nonce_field( 'bungotoday_correction_save', 'bungotoday_correction_nonce' );
+	$correction = get_post_meta( $post->ID, '_bungotoday_correction', true );
+	?>
+	<label for="bungotoday_correction">
+		<?php esc_html_e( 'Catatan ini akan ditampilkan kepada pembaca pada halaman artikel.', 'bungotoday-core' ); ?>
+	</label>
+	<textarea
+		id="bungotoday_correction"
+		name="bungotoday_correction"
+		class="widefat"
+		rows="5"
+		maxlength="2000"
+	><?php echo esc_textarea( $correction ); ?></textarea>
+	<?php
+}
+
+/**
+ * Menyimpan catatan ralat dengan pemeriksaan nonce dan hak akses Editor/Admin.
+ *
+ * @param int $post_id ID artikel yang disimpan.
+ */
+function bungotoday_core_save_correction_metabox( $post_id ) {
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+	if ( wp_is_post_revision( $post_id ) || ! isset( $_POST['bungotoday_correction_nonce'] ) ) {
+		return;
+	}
+
+	$nonce = sanitize_text_field( wp_unslash( $_POST['bungotoday_correction_nonce'] ) );
+	if ( ! wp_verify_nonce( $nonce, 'bungotoday_correction_save' ) ) {
+		return;
+	}
+	if ( ! current_user_can( 'edit_others_posts' ) || ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$correction = isset( $_POST['bungotoday_correction'] )
+		? sanitize_textarea_field( wp_unslash( $_POST['bungotoday_correction'] ) )
+		: '';
+	if ( '' === trim( $correction ) ) {
+		delete_post_meta( $post_id, '_bungotoday_correction' );
+		return;
+	}
+
+	update_post_meta( $post_id, '_bungotoday_correction', $correction );
+}
+add_action( 'save_post_post', 'bungotoday_core_save_correction_metabox' );
+
+/**
  * Menampilkan isi meta box Headline Beranda.
  *
  * @param WP_Post $post Objek artikel saat ini.
