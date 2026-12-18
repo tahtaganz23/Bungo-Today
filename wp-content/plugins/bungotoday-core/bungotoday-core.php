@@ -50,6 +50,8 @@ function bungotoday_core_maybe_configure_roles() {
 }
 add_action( 'init', 'bungotoday_core_maybe_configure_roles' );
 
+require_once plugin_dir_path( __FILE__ ) . 'includes/media.php';
+
 /**
  * Mendaftarkan meta box pilihan Headline Beranda khusus Editor dan Admin.
  */
