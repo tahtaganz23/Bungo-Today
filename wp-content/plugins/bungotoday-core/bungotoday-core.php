@@ -323,10 +323,34 @@ function bungotoday_core_track_post_view() {
 		return;
 	}
 
+	// Jangan biarkan situs lain menaikkan hit dengan menyematkan atau memicu URL artikel.
+	$fetch_site = isset( $_SERVER['HTTP_SEC_FETCH_SITE'] )
+		? sanitize_key( wp_unslash( $_SERVER['HTTP_SEC_FETCH_SITE'] ) )
+		: '';
+	if ( 'cross-site' === $fetch_site ) {
+		return;
+	}
+
 	$post_id = get_queried_object_id();
 	if ( $post_id <= 0 ) {
 		return;
 	}
+
+	$remote_addr = isset( $_SERVER['REMOTE_ADDR'] )
+		? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) )
+		: '';
+	if ( ! filter_var( $remote_addr, FILTER_VALIDATE_IP ) ) {
+		return;
+	}
+	$user_agent = isset( $_SERVER['HTTP_USER_AGENT'] )
+		? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) )
+		: '';
+	$viewer_hash  = hash_hmac( 'sha256', $remote_addr . '|' . $user_agent, wp_salt( 'auth' ) );
+	$transient_key = 'bungotoday_view_' . $post_id . '_' . substr( $viewer_hash, 0, 32 );
+	if ( get_transient( $transient_key ) ) {
+		return;
+	}
+	set_transient( $transient_key, 1, 30 * MINUTE_IN_SECONDS );
 
 	$views = (int) get_post_meta( $post_id, '_bungotoday_views', true );
 	update_post_meta( $post_id, '_bungotoday_views', $views + 1 );
