@@ -1,11 +1,11 @@
-# BungoToday
+# Sakral Media
 
-BungoToday adalah portal berita lokal berbasis WordPress untuk wilayah Muara Bungo, Jambi. Proyek ini menyediakan tema publik yang responsif serta fitur editorial khusus tanpa mengubah inti WordPress, tema induk, atau plugin pihak ketiga.
+Sakral Media adalah portal berita lokal berbasis WordPress untuk wilayah Muara Bungo, Jambi. Proyek ini menyediakan tema publik yang responsif serta fitur editorial khusus tanpa mengubah inti WordPress, tema induk, atau plugin pihak ketiga.
 
 Dokumentasi acuan:
 
 - [PRD website berita lokal](docs/PRD-website-berita-lokal.md)
-- [Rencana implementasi](docs/implementation-plan-BungoToday.md)
+- [Rencana implementasi](docs/implementation-plan-SakralMedia.md)
 - [Aturan kerja proyek](AGENTS.md)
 
 ## Fitur
@@ -35,8 +35,8 @@ Dokumentasi acuan:
 
 - WordPress versi stabil terbaru
 - GeneratePress sebagai tema induk
-- Tema anak `bungotoday`
-- Plugin kustom `bungotoday-core`
+- Tema anak `sakral-media`
+- Plugin kustom `sakral-media-core`
 - PHP 8.3 atau lebih baru
 - MariaDB atau MySQL
 - Bahasa Indonesia
@@ -48,18 +48,18 @@ Dokumentasi acuan:
 .
 ├── docs/
 │   ├── PRD-website-berita-lokal.md
-│   └── implementation-plan-BungoToday.md
+│   └── implementation-plan-SakralMedia.md
 ├── wp-content/
 │   ├── plugins/
-│   │   └── bungotoday-core/
+│   │   └── sakral-media-core/
 │   └── themes/
-│       └── bungotoday/
+│       └── sakral_media/
 ├── AGENTS.md
 ├── LICENSE
 └── README.md
 ```
 
-Kode tampilan berada di tema anak `wp-content/themes/bungotoday`. Logika bisnis dan fitur editorial berada di plugin `wp-content/plugins/bungotoday-core`.
+Kode tampilan berada di tema anak `wp-content/themes/sakral-media`. Logika bisnis dan fitur editorial berada di plugin `wp-content/plugins/sakral-media-core`.
 
 ## Persyaratan
 
@@ -72,10 +72,10 @@ Kode tampilan berada di tema anak `wp-content/themes/bungotoday`. Logika bisnis 
 ## Instalasi Pengembangan
 
 1. Pasang dan jalankan WordPress beserta GeneratePress.
-2. Salin folder `wp-content/themes/bungotoday` ke instalasi WordPress pada lokasi `wp-content/themes/`.
-3. Salin folder `wp-content/plugins/bungotoday-core` ke instalasi WordPress pada lokasi `wp-content/plugins/`.
-4. Aktifkan tema **BungoToday** dari menu `Appearance > Themes`.
-5. Aktifkan plugin **BungoToday Core** dari menu `Plugins`.
+2. Salin folder `wp-content/themes/sakral-media` ke instalasi WordPress pada lokasi `wp-content/themes/`.
+3. Salin folder `wp-content/plugins/sakral-media-core` ke instalasi WordPress pada lokasi `wp-content/plugins/`.
+4. Aktifkan tema **Sakral Media** dari menu `Appearance > Themes`.
+5. Aktifkan plugin **Sakral Media Core** dari menu `Plugins`.
 6. Atur permalink menjadi **Post name** atau `/%postname%/`.
 7. Atur bahasa situs ke **Bahasa Indonesia** dan zona waktu ke **Jakarta**.
 
@@ -116,7 +116,7 @@ Masih perlu diselesaikan pada tahap berikutnya:
 - Halaman Pedoman Media Siber dan Kebijakan Privasi
 - Pengujian staging, performa, kepatuhan responsive, dan peluncuran produksi
 
-Status lengkap dapat dilihat pada [rencana implementasi](docs/implementation-plan-BungoToday.md).
+Status lengkap dapat dilihat pada [rencana implementasi](docs/implementation-plan-SakralMedia.md).
 
 ## Pengujian Manual
 

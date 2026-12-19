@@ -1,8 +1,8 @@
 <?php
 /**
- * Template halaman statis BungoToday (F06).
+ * Template halaman statis Sakral Media (F06).
  *
- * @package BungoToday
+ * @package Sakral Media
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -30,7 +30,7 @@ get_header();
 						the_content();
 						wp_link_pages(
 							array(
-								'before' => '<nav class="bt-page-pagination" aria-label="' . esc_attr__( 'Navigasi halaman', 'bungotoday' ) . '">',
+								'before' => '<nav class="bt-page-pagination" aria-label="' . esc_attr__( 'Navigasi halaman', 'sakral-media' ) . '">',
 								'after'  => '</nav>',
 							)
 						);
@@ -42,8 +42,8 @@ get_header();
 			?>
 		<?php else : ?>
 			<section class="bt-empty-state">
-				<h1><?php esc_html_e( 'Halaman tidak ditemukan', 'bungotoday' ); ?></h1>
-				<p><?php esc_html_e( 'Halaman yang Anda cari tidak tersedia.', 'bungotoday' ); ?></p>
+				<h1><?php esc_html_e( 'Halaman tidak ditemukan', 'sakral-media' ); ?></h1>
+				<p><?php esc_html_e( 'Halaman yang Anda cari tidak tersedia.', 'sakral-media' ); ?></p>
 			</section>
 		<?php endif; ?>
 

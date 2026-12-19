@@ -1,32 +1,32 @@
 <?php
 /**
- * Template beranda portal berita BungoToday (F01 & A05).
+ * Template beranda portal berita Sakral Media (F01 & A05).
  *
  * Menampilkan Headline pilihan Editor, Berita Terbaru, Terpopuler, dan Blok Per Kategori.
  *
- * @package BungoToday
+ * @package Sakral Media
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$headlines = function_exists( 'bungotoday_core_get_headline_posts' )
-	? bungotoday_core_get_headline_posts( 4 )
+$headlines = function_exists( 'sakral_media_core_get_headline_posts' )
+	? sakral_media_core_get_headline_posts( 4 )
 	: array();
 
 $headline_ids = wp_list_pluck( $headlines, 'ID' );
 
-$latest_posts = function_exists( 'bungotoday_core_get_latest_posts' )
-	? bungotoday_core_get_latest_posts( 6, $headline_ids )
+$latest_posts = function_exists( 'sakral_media_core_get_latest_posts' )
+	? sakral_media_core_get_latest_posts( 6, $headline_ids )
 	: array();
 
-$popular_posts = function_exists( 'bungotoday_core_get_popular_posts' )
-	? bungotoday_core_get_popular_posts( 5 )
+$popular_posts = function_exists( 'sakral_media_core_get_popular_posts' )
+	? sakral_media_core_get_popular_posts( 5 )
 	: array();
 
-$category_blocks = function_exists( 'bungotoday_core_get_category_blocks' )
-	? bungotoday_core_get_category_blocks( 4 )
+$category_blocks = function_exists( 'sakral_media_core_get_category_blocks' )
+	? sakral_media_core_get_category_blocks( 4 )
 	: array();
 
 get_header();
@@ -39,29 +39,29 @@ get_header();
 		<div class="bt-home">
 			<?php if ( empty( $headlines ) && empty( $latest_posts ) ) : ?>
 				<section class="bt-empty-state">
-					<h1><?php esc_html_e( 'Belum ada berita yang diterbitkan', 'bungotoday' ); ?></h1>
-					<p><?php esc_html_e( 'Redaksi sedang menyiapkan berita terbaru dari Muara Bungo. Silakan kembali sebentar lagi.', 'bungotoday' ); ?></p>
+					<h1><?php esc_html_e( 'Belum ada berita yang diterbitkan', 'sakral-media' ); ?></h1>
+					<p><?php esc_html_e( 'Redaksi sedang menyiapkan berita terbaru dari Muara Bungo. Silakan kembali sebentar lagi.', 'sakral-media' ); ?></p>
 				</section>
 			<?php else : ?>
 
 				<?php if ( ! empty( $headlines ) ) : ?>
 					<?php
 					$hero_post       = $headlines[0];
-					$hero_cat        = bungotoday_get_primary_category( $hero_post->ID );
+					$hero_cat        = sakral_media_get_primary_category( $hero_post->ID );
 					$hero_author     = get_the_author_meta( 'display_name', $hero_post->post_author );
 					$side_headlines  = array_slice( $headlines, 1 );
 					$is_editor_pick  = '1' === get_post_meta( $hero_post->ID, '_bungotoday_is_headline', true );
 					?>
-					<section class="bt-section bt-headline-section" aria-label="<?php esc_attr_e( 'Berita Headline', 'bungotoday' ); ?>">
+					<section class="bt-section bt-headline-section" aria-label="<?php esc_attr_e( 'Berita Headline', 'sakral-media' ); ?>">
 						<div class="bt-headline-grid <?php echo empty( $side_headlines ) ? 'bt-headline-grid--single' : ''; ?>">
 							<article class="bt-hero-card">
 								<a class="bt-hero-media" href="<?php echo esc_url( get_permalink( $hero_post ) ); ?>">
-									<?php bungotoday_render_post_thumb( $hero_post->ID, 'large' ); ?>
+									<?php sakral_media_render_post_thumb( $hero_post->ID, 'large' ); ?>
 								</a>
 								<div class="bt-hero-body">
 									<div class="bt-badge-row">
 										<span class="bt-badge bt-badge--red">
-											<?php echo $is_editor_pick ? esc_html__( 'Headline Utama', 'bungotoday' ) : esc_html__( 'Sorotan', 'bungotoday' ); ?>
+											<?php echo $is_editor_pick ? esc_html__( 'Headline Utama', 'sakral-media' ) : esc_html__( 'Sorotan', 'sakral-media' ); ?>
 										</span>
 										<?php if ( $hero_cat ) : ?>
 											<a class="bt-cat-link" href="<?php echo esc_url( get_category_link( $hero_cat->term_id ) ); ?>">
@@ -75,7 +75,7 @@ get_header();
 										</a>
 									</h2>
 									<p class="bt-hero-excerpt">
-										<?php echo esc_html( bungotoday_get_short_excerpt( $hero_post, 24 ) ); ?>
+										<?php echo esc_html( sakral_media_get_short_excerpt( $hero_post, 24 ) ); ?>
 									</p>
 									<div class="bt-meta">
 										<span><?php echo esc_html( $hero_author ); ?></span>
@@ -90,14 +90,14 @@ get_header();
 							<?php if ( ! empty( $side_headlines ) ) : ?>
 								<div class="bt-hero-side">
 									<div class="bt-section-header">
-										<h2 class="bt-section-title"><?php esc_html_e( 'Headline Lainnya', 'bungotoday' ); ?></h2>
+										<h2 class="bt-section-title"><?php esc_html_e( 'Headline Lainnya', 'sakral-media' ); ?></h2>
 									</div>
 									<div class="bt-side-list">
 										<?php foreach ( $side_headlines as $item ) : ?>
-											<?php $item_cat = bungotoday_get_primary_category( $item->ID ); ?>
+											<?php $item_cat = sakral_media_get_primary_category( $item->ID ); ?>
 											<article class="bt-side-item">
 												<a class="bt-side-thumb" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
-													<?php bungotoday_render_post_thumb( $item->ID, 'thumbnail' ); ?>
+													<?php sakral_media_render_post_thumb( $item->ID, 'thumbnail' ); ?>
 												</a>
 												<div class="bt-side-content">
 													<?php if ( $item_cat ) : ?>
@@ -125,24 +125,24 @@ get_header();
 					</section>
 				<?php endif; ?>
 
-				<section class="bt-section bt-main-grid" aria-label="<?php esc_attr_e( 'Berita Terbaru dan Terpopuler', 'bungotoday' ); ?>">
+				<section class="bt-section bt-main-grid" aria-label="<?php esc_attr_e( 'Berita Terbaru dan Terpopuler', 'sakral-media' ); ?>">
 					<div class="bt-latest-section">
 						<div class="bt-section-header">
-							<h2 class="bt-section-title"><?php esc_html_e( 'Berita Terbaru', 'bungotoday' ); ?></h2>
+							<h2 class="bt-section-title"><?php esc_html_e( 'Berita Terbaru', 'sakral-media' ); ?></h2>
 						</div>
 
 						<?php if ( empty( $latest_posts ) ) : ?>
-							<p class="bt-muted-note"><?php esc_html_e( 'Belum ada berita terbaru lainnya.', 'bungotoday' ); ?></p>
+							<p class="bt-muted-note"><?php esc_html_e( 'Belum ada berita terbaru lainnya.', 'sakral-media' ); ?></p>
 						<?php else : ?>
 							<div class="bt-cards-grid">
 								<?php foreach ( $latest_posts as $item ) : ?>
 									<?php
-									$item_cat    = bungotoday_get_primary_category( $item->ID );
+									$item_cat    = sakral_media_get_primary_category( $item->ID );
 									$item_author = get_the_author_meta( 'display_name', $item->post_author );
 									?>
 									<article class="bt-news-card">
 										<a class="bt-news-media" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
-											<?php bungotoday_render_post_thumb( $item->ID, 'medium_large' ); ?>
+											<?php sakral_media_render_post_thumb( $item->ID, 'medium_large' ); ?>
 										</a>
 										<div class="bt-news-body">
 											<?php if ( $item_cat ) : ?>
@@ -156,7 +156,7 @@ get_header();
 												</a>
 											</h3>
 											<p class="bt-news-excerpt">
-												<?php echo esc_html( bungotoday_get_short_excerpt( $item, 16 ) ); ?>
+												<?php echo esc_html( sakral_media_get_short_excerpt( $item, 16 ) ); ?>
 											</p>
 											<div class="bt-meta">
 												<span><?php echo esc_html( $item_author ); ?></span>
@@ -172,19 +172,19 @@ get_header();
 						<?php endif; ?>
 					</div>
 
-					<aside class="bt-popular-section" aria-label="<?php esc_attr_e( 'Berita Terpopuler', 'bungotoday' ); ?>">
+					<aside class="bt-popular-section" aria-label="<?php esc_attr_e( 'Berita Terpopuler', 'sakral-media' ); ?>">
 						<div class="bt-popular-box">
 							<div class="bt-section-header">
-								<h2 class="bt-section-title"><?php esc_html_e( 'Terpopuler', 'bungotoday' ); ?></h2>
+								<h2 class="bt-section-title"><?php esc_html_e( 'Terpopuler', 'sakral-media' ); ?></h2>
 							</div>
 
 							<?php if ( empty( $popular_posts ) ) : ?>
-								<p class="bt-muted-note"><?php esc_html_e( 'Belum ada berita populer.', 'bungotoday' ); ?></p>
+								<p class="bt-muted-note"><?php esc_html_e( 'Belum ada berita populer.', 'sakral-media' ); ?></p>
 							<?php else : ?>
 								<ol class="bt-popular-list">
 									<?php foreach ( $popular_posts as $index => $item ) : ?>
 										<?php
-										$item_cat = bungotoday_get_primary_category( $item->ID );
+										$item_cat = sakral_media_get_primary_category( $item->ID );
 										$views    = (int) get_post_meta( $item->ID, '_bungotoday_views', true );
 										?>
 										<li class="bt-popular-item">
@@ -207,7 +207,7 @@ get_header();
 															<?php
 															printf(
 																/* translators: %s: jumlah pembaca */
-																esc_html__( '%s dibaca', 'bungotoday' ),
+																esc_html__( '%s dibaca', 'sakral-media' ),
 																esc_html( number_format_i18n( $views ) )
 															);
 															?>
@@ -228,7 +228,7 @@ get_header();
 				</section>
 
 				<?php if ( ! empty( $category_blocks ) ) : ?>
-					<section class="bt-section bt-categories-section" aria-label="<?php esc_attr_e( 'Berita Per Kategori', 'bungotoday' ); ?>">
+					<section class="bt-section bt-categories-section" aria-label="<?php esc_attr_e( 'Berita Per Kategori', 'sakral-media' ); ?>">
 						<div class="bt-cat-grid">
 							<?php foreach ( $category_blocks as $block ) : ?>
 								<?php
@@ -243,12 +243,12 @@ get_header();
 											</a>
 										</h2>
 										<a class="bt-more-link" href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>">
-											<?php esc_html_e( 'Lihat semua', 'bungotoday' ); ?> &rarr;
+											<?php esc_html_e( 'Lihat semua', 'sakral-media' ); ?> &rarr;
 										</a>
 									</div>
 
 									<?php if ( empty( $cat_posts ) ) : ?>
-										<p class="bt-muted-note"><?php esc_html_e( 'Belum ada berita di kanal ini.', 'bungotoday' ); ?></p>
+										<p class="bt-muted-note"><?php esc_html_e( 'Belum ada berita di kanal ini.', 'sakral-media' ); ?></p>
 									<?php else : ?>
 										<?php
 										$lead_post = $cat_posts[0];
@@ -256,7 +256,7 @@ get_header();
 										?>
 										<article class="bt-cat-lead">
 											<a class="bt-cat-lead-media" href="<?php echo esc_url( get_permalink( $lead_post ) ); ?>">
-												<?php bungotoday_render_post_thumb( $lead_post->ID, 'medium' ); ?>
+												<?php sakral_media_render_post_thumb( $lead_post->ID, 'medium' ); ?>
 											</a>
 											<div class="bt-cat-lead-body">
 												<h3 class="bt-cat-lead-title">

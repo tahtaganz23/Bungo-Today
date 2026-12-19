@@ -40,7 +40,7 @@ wp-content/*
 !wp-content/plugins/
 
 wp-content/themes/*
-!wp-content/themes/bungotoday/
+!wp-content/themes/sakral-media/
 
 wp-content/plugins/*
-!wp-content/plugins/bungotoday-core/
+!wp-content/plugins/sakral-media-core/

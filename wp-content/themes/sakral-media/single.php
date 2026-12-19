@@ -1,8 +1,8 @@
 <?php
 /**
- * Template artikel tunggal BungoToday (F02 & F05).
+ * Template artikel tunggal Sakral Media (F02 & F05).
  *
- * @package BungoToday
+ * @package Sakral Media
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -67,7 +67,7 @@ get_header();
 								<?php
 								printf(
 									/* translators: %s: nama penulis */
-									esc_html__( 'Oleh %s', 'bungotoday' ),
+									esc_html__( 'Oleh %s', 'sakral-media' ),
 									esc_html( $author )
 								);
 								?>
@@ -76,7 +76,7 @@ get_header();
 								<?php
 								printf(
 									/* translators: %s: tanggal terbit */
-									esc_html__( 'Terbit %s', 'bungotoday' ),
+									esc_html__( 'Terbit %s', 'sakral-media' ),
 									esc_html( get_the_date( 'j F Y', $post ) )
 								);
 								?>
@@ -86,7 +86,7 @@ get_header();
 									<?php
 									printf(
 										/* translators: %s: tanggal pembaruan */
-										esc_html__( 'Diperbarui %s', 'bungotoday' ),
+										esc_html__( 'Diperbarui %s', 'sakral-media' ),
 										esc_html( get_the_modified_date( 'j F Y', $post ) )
 									);
 									?>
@@ -97,7 +97,7 @@ get_header();
 
 					<?php if ( '' !== trim( (string) $correction ) ) : ?>
 						<aside class="bt-article-correction" aria-labelledby="bt-article-correction-title">
-							<h2 id="bt-article-correction-title"><?php esc_html_e( 'Ralat', 'bungotoday' ); ?></h2>
+							<h2 id="bt-article-correction-title"><?php esc_html_e( 'Ralat', 'sakral-media' ); ?></h2>
 							<p><?php echo nl2br( esc_html( $correction ) ); ?></p>
 						</aside>
 					<?php endif; ?>
@@ -124,7 +124,7 @@ get_header();
 											<?php
 											printf(
 												/* translators: %s: sumber foto */
-												esc_html__( 'Sumber foto: %s', 'bungotoday' ),
+												esc_html__( 'Sumber foto: %s', 'sakral-media' ),
 												esc_html( $photo_source )
 											);
 											?>
@@ -140,46 +140,46 @@ get_header();
 					</div>
 
 					<section class="bt-share" aria-labelledby="bt-share-heading">
-						<h2 id="bt-share-heading"><?php esc_html_e( 'Bagikan berita ini', 'bungotoday' ); ?></h2>
+						<h2 id="bt-share-heading"><?php esc_html_e( 'Bagikan berita ini', 'sakral-media' ); ?></h2>
 						<div class="bt-share-actions">
 							<a
 								class="bt-share-button"
 								href="<?php echo esc_url( 'https://wa.me/?text=' . rawurlencode( $share_text ) ); ?>"
 								target="_blank"
 								rel="noopener noreferrer"
-							><?php esc_html_e( 'WhatsApp', 'bungotoday' ); ?></a>
+							><?php esc_html_e( 'WhatsApp', 'sakral-media' ); ?></a>
 							<a
 								class="bt-share-button"
 								href="<?php echo esc_url( 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $permalink ) ); ?>"
 								target="_blank"
 								rel="noopener noreferrer"
-							><?php esc_html_e( 'Facebook', 'bungotoday' ); ?></a>
+							><?php esc_html_e( 'Facebook', 'sakral-media' ); ?></a>
 							<a
 								class="bt-share-button"
 								href="<?php echo esc_url( 'https://twitter.com/intent/tweet?text=' . rawurlencode( $title ) . '&url=' . rawurlencode( $permalink ) ); ?>"
 								target="_blank"
 								rel="noopener noreferrer"
-							><?php esc_html_e( 'X', 'bungotoday' ); ?></a>
+							><?php esc_html_e( 'X', 'sakral-media' ); ?></a>
 							<button
 								class="bt-share-button bt-share-copy"
 								type="button"
 								data-copy-url="<?php echo esc_attr( $permalink ); ?>"
 								hidden
-							><?php esc_html_e( 'Salin tautan', 'bungotoday' ); ?></button>
+							><?php esc_html_e( 'Salin tautan', 'sakral-media' ); ?></button>
 						</div>
 						<p class="bt-share-status" aria-live="polite"></p>
 					</section>
 
 					<section class="bt-related" aria-labelledby="bt-related-heading">
-						<h2 id="bt-related-heading"><?php esc_html_e( 'Berita terkait', 'bungotoday' ); ?></h2>
+						<h2 id="bt-related-heading"><?php esc_html_e( 'Berita terkait', 'sakral-media' ); ?></h2>
 						<?php if ( empty( $related_posts ) ) : ?>
-							<p class="bt-muted-note"><?php esc_html_e( 'Belum ada berita terkait.', 'bungotoday' ); ?></p>
+							<p class="bt-muted-note"><?php esc_html_e( 'Belum ada berita terkait.', 'sakral-media' ); ?></p>
 						<?php else : ?>
 							<div class="bt-related-grid">
 								<?php foreach ( $related_posts as $related_post ) : ?>
 									<article class="bt-related-item">
 										<a class="bt-related-thumb" href="<?php echo esc_url( get_permalink( $related_post ) ); ?>">
-											<?php bungotoday_render_post_thumb( $related_post->ID, 'medium' ); ?>
+											<?php sakral_media_render_post_thumb( $related_post->ID, 'medium' ); ?>
 										</a>
 										<h3>
 											<a href="<?php echo esc_url( get_permalink( $related_post ) ); ?>">
@@ -200,8 +200,8 @@ get_header();
 			?>
 		<?php else : ?>
 			<section class="bt-empty-state">
-				<h1><?php esc_html_e( 'Artikel tidak ditemukan', 'bungotoday' ); ?></h1>
-				<p><?php esc_html_e( 'Berita ini mungkin sudah dipindahkan atau tidak tersedia.', 'bungotoday' ); ?></p>
+				<h1><?php esc_html_e( 'Artikel tidak ditemukan', 'sakral-media' ); ?></h1>
+				<p><?php esc_html_e( 'Berita ini mungkin sudah dipindahkan atau tidak tersedia.', 'sakral-media' ); ?></p>
 			</section>
 		<?php endif; ?>
 
@@ -226,21 +226,21 @@ get_header();
 			!window.isSecureContext
 		) {
 			window.prompt(
-				<?php echo wp_json_encode( __( 'Salin tautan artikel berikut:', 'bungotoday' ) ); ?>,
+				<?php echo wp_json_encode( __( 'Salin tautan artikel berikut:', 'sakral-media' ) ); ?>,
 				button.dataset.copyUrl
 			);
-			status.textContent = <?php echo wp_json_encode( __( 'Silakan salin tautan dari kotak yang ditampilkan.', 'bungotoday' ) ); ?>;
+			status.textContent = <?php echo wp_json_encode( __( 'Silakan salin tautan dari kotak yang ditampilkan.', 'sakral-media' ) ); ?>;
 			return;
 		}
 
 		navigator.clipboard.writeText(button.dataset.copyUrl).then(function () {
-			status.textContent = <?php echo wp_json_encode( __( 'Tautan berhasil disalin.', 'bungotoday' ) ); ?>;
+			status.textContent = <?php echo wp_json_encode( __( 'Tautan berhasil disalin.', 'sakral-media' ) ); ?>;
 		}).catch(function () {
 			window.prompt(
-				<?php echo wp_json_encode( __( 'Salin tautan artikel berikut:', 'bungotoday' ) ); ?>,
+				<?php echo wp_json_encode( __( 'Salin tautan artikel berikut:', 'sakral-media' ) ); ?>,
 				button.dataset.copyUrl
 			);
-			status.textContent = <?php echo wp_json_encode( __( 'Silakan salin tautan dari kotak yang ditampilkan.', 'bungotoday' ) ); ?>;
+			status.textContent = <?php echo wp_json_encode( __( 'Silakan salin tautan dari kotak yang ditampilkan.', 'sakral-media' ) ); ?>;
 		});
 	});
 })();

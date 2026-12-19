@@ -1,8 +1,8 @@
 <?php
 /**
- * Template hasil pencarian BungoToday (F04).
+ * Template hasil pencarian Sakral Media (F04).
  *
- * @package BungoToday
+ * @package Sakral Media
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -24,7 +24,7 @@ get_header();
 					<?php
 					printf(
 						/* translators: %s: kata kunci pencarian */
-						esc_html__( 'Hasil pencarian untuk: %s', 'bungotoday' ),
+						esc_html__( 'Hasil pencarian untuk: %s', 'sakral-media' ),
 						esc_html( $search_query )
 					);
 					?>
@@ -38,12 +38,12 @@ get_header();
 						the_post();
 
 						$post_id  = get_the_ID();
-						$item_cat = bungotoday_get_primary_category( $post_id );
+						$item_cat = sakral_media_get_primary_category( $post_id );
 						$author   = get_the_author_meta( 'display_name', get_post_field( 'post_author', $post_id ) );
 						?>
 						<article <?php post_class( 'bt-news-card' ); ?>>
 							<a class="bt-news-media" href="<?php echo esc_url( get_permalink() ); ?>">
-								<?php bungotoday_render_post_thumb( $post_id, 'medium_large' ); ?>
+								<?php sakral_media_render_post_thumb( $post_id, 'medium_large' ); ?>
 							</a>
 							<div class="bt-news-body">
 								<?php if ( $item_cat ) : ?>
@@ -57,7 +57,7 @@ get_header();
 									</a>
 								</h2>
 								<p class="bt-news-excerpt">
-									<?php echo wp_kses_post( bungotoday_get_short_excerpt( get_post(), 16 ) ); ?>
+									<?php echo wp_kses_post( sakral_media_get_short_excerpt( get_post(), 16 ) ); ?>
 								</p>
 								<div class="bt-meta">
 									<span><?php echo esc_html( $author ); ?></span>
@@ -77,20 +77,20 @@ get_header();
 						array(
 							'mid_size'           => 1,
 							'end_size'           => 1,
-							'prev_text'          => esc_html__( 'Sebelumnya', 'bungotoday' ),
-							'next_text'          => esc_html__( 'Berikutnya', 'bungotoday' ),
-							'screen_reader_text' => esc_html__( 'Navigasi halaman pencarian', 'bungotoday' ),
+							'prev_text'          => esc_html__( 'Sebelumnya', 'sakral-media' ),
+							'next_text'          => esc_html__( 'Berikutnya', 'sakral-media' ),
+							'screen_reader_text' => esc_html__( 'Navigasi halaman pencarian', 'sakral-media' ),
 						)
 					);
 					?>
 				</div>
 			<?php else : ?>
 				<section class="bt-empty-state bt-search-empty">
-					<h2><?php esc_html_e( 'Berita tidak ditemukan', 'bungotoday' ); ?></h2>
-					<p><?php esc_html_e( 'Coba kata kunci lain untuk menemukan berita yang Anda cari.', 'bungotoday' ); ?></p>
+					<h2><?php esc_html_e( 'Berita tidak ditemukan', 'sakral-media' ); ?></h2>
+					<p><?php esc_html_e( 'Coba kata kunci lain untuk menemukan berita yang Anda cari.', 'sakral-media' ); ?></p>
 					<form role="search" method="get" class="bt-search-form bt-listing-search" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 						<label class="screen-reader-text" for="bt-listing-search-input">
-							<?php esc_html_e( 'Cari berita', 'bungotoday' ); ?>
+							<?php esc_html_e( 'Cari berita', 'sakral-media' ); ?>
 						</label>
 						<input
 							id="bt-listing-search-input"
@@ -98,10 +98,10 @@ get_header();
 							class="bt-search-input"
 							name="s"
 							value="<?php echo esc_attr( $search_query ); ?>"
-							placeholder="<?php esc_attr_e( 'Masukkan kata kunci lain...', 'bungotoday' ); ?>"
+							placeholder="<?php esc_attr_e( 'Masukkan kata kunci lain...', 'sakral-media' ); ?>"
 						/>
 						<button type="submit" class="bt-search-submit">
-							<?php esc_html_e( 'Cari lagi', 'bungotoday' ); ?>
+							<?php esc_html_e( 'Cari lagi', 'sakral-media' ); ?>
 						</button>
 					</form>
 				</section>

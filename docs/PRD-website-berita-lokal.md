@@ -1,4 +1,4 @@
-# PRD: BungoToday, Website Berita Lokal (WordPress)
+# PRD: Sakral Media, Website Berita Lokal (WordPress)
 
 **Versi:** 1.1 (draft) · **Tanggal:** 16 Desember 2026
 
@@ -107,7 +107,7 @@ Kategori: Daerah, Pemerintahan, Ekonomi, Hukum, Pendidikan, Olahraga, Budaya. Se
 | Konten tidak konsisten | Kalender redaksi |
 
 ## 11. Keputusan Proyek
-- **Nama media:** BungoToday.
+- **Nama media:** Sakral Media.
 - **Wilayah liputan:** Muara Bungo, Jambi.
 - **Anggaran hosting dan tema:** fleksibel, disesuaikan kebutuhan. Mulai dari paket hemat dan tema gratis (GeneratePress), lalu naikkan jika trafik bertambah.
 - **Redaksi:** jumlah anggota tidak dibatasi; admin dapat menambah atau menonaktifkan pengguna sesuai kebutuhan.

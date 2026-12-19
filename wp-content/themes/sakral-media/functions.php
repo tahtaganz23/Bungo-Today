@@ -1,10 +1,10 @@
 <?php
 /**
- * Fungsi tema anak BungoToday (GeneratePress child theme).
+ * Fungsi tema anak Sakral Media (GeneratePress child theme).
  *
  * GeneratePress otomatis memuat style.css tema anak setelah stylesheet induk.
  *
- * @package BungoToday
+ * @package Sakral Media
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,22 +14,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Mendaftarkan lokasi menu tambahan dan dukungan tema anak.
  */
-function bungotoday_theme_setup() {
+function sakral_media_theme_setup() {
 	register_nav_menus(
 		array(
-			'footer' => __( 'Menu Footer', 'bungotoday' ),
+			'footer' => __( 'Menu Footer', 'sakral-media' ),
 		)
 	);
 }
-add_action( 'after_setup_theme', 'bungotoday_theme_setup' );
+add_action( 'after_setup_theme', 'sakral_media_theme_setup' );
 
 /**
- * Mengatur default tata letak dan palet global GeneratePress untuk BungoToday.
+ * Mengatur default tata letak dan palet global GeneratePress untuk Sakral Media.
  *
  * @param array $defaults Pengaturan bawaan GeneratePress.
  * @return array
  */
-function bungotoday_option_defaults( $defaults ) {
+function sakral_media_option_defaults( $defaults ) {
 	$defaults['hide_tagline']           = false;
 	$defaults['container_width']        = '1200';
 	$defaults['nav_position_setting']   = 'nav-below-header';
@@ -39,37 +39,37 @@ function bungotoday_option_defaults( $defaults ) {
 
 	$defaults['global_colors'] = array(
 		array(
-			'name'  => __( 'Contrast', 'bungotoday' ),
+			'name'  => __( 'Contrast', 'sakral-media' ),
 			'slug'  => 'contrast',
 			'color' => '#111827',
 		),
 		array(
-			'name'  => __( 'Contrast 2', 'bungotoday' ),
+			'name'  => __( 'Contrast 2', 'sakral-media' ),
 			'slug'  => 'contrast-2',
 			'color' => '#4b5563',
 		),
 		array(
-			'name'  => __( 'Contrast 3', 'bungotoday' ),
+			'name'  => __( 'Contrast 3', 'sakral-media' ),
 			'slug'  => 'contrast-3',
 			'color' => '#9ca3af',
 		),
 		array(
-			'name'  => __( 'Base', 'bungotoday' ),
+			'name'  => __( 'Base', 'sakral-media' ),
 			'slug'  => 'base',
 			'color' => '#e5e7eb',
 		),
 		array(
-			'name'  => __( 'Base 2', 'bungotoday' ),
+			'name'  => __( 'Base 2', 'sakral-media' ),
 			'slug'  => 'base-2',
 			'color' => '#f8fafc',
 		),
 		array(
-			'name'  => __( 'Base 3', 'bungotoday' ),
+			'name'  => __( 'Base 3', 'sakral-media' ),
 			'slug'  => 'base-3',
 			'color' => '#ffffff',
 		),
 		array(
-			'name'  => __( 'Accent', 'bungotoday' ),
+			'name'  => __( 'Accent', 'sakral-media' ),
 			'slug'  => 'accent',
 			'color' => '#b91c1c',
 		),
@@ -77,7 +77,7 @@ function bungotoday_option_defaults( $defaults ) {
 
 	return $defaults;
 }
-add_filter( 'generate_option_defaults', 'bungotoday_option_defaults' );
+add_filter( 'generate_option_defaults', 'sakral_media_option_defaults' );
 
 /**
  * Mengatur warna tema merah editorial pada komponen GeneratePress.
@@ -85,7 +85,7 @@ add_filter( 'generate_option_defaults', 'bungotoday_option_defaults' );
  * @param array $defaults Pengaturan warna bawaan GeneratePress.
  * @return array
  */
-function bungotoday_color_defaults( $defaults ) {
+function sakral_media_color_defaults( $defaults ) {
 	$defaults['header_background_color']             = '#ffffff';
 	$defaults['site_title_color']                    = '#111827';
 	$defaults['site_tagline_color']                  = '#4b5563';
@@ -110,35 +110,35 @@ function bungotoday_color_defaults( $defaults ) {
 
 	return $defaults;
 }
-add_filter( 'generate_color_option_defaults', 'bungotoday_color_defaults' );
+add_filter( 'generate_color_option_defaults', 'sakral_media_color_defaults' );
 
 /**
  * Menampilkan bilah info tanggal dan wilayah di atas header.
  */
-function bungotoday_render_top_strip() {
+function sakral_media_render_top_strip() {
 	?>
 	<div class="bt-topbar">
 		<div class="grid-container bt-topbar-inner">
 			<span class="bt-topbar-location">
 				<span class="bt-topbar-dot" aria-hidden="true"></span>
-				<?php echo esc_html__( 'Muara Bungo, Jambi', 'bungotoday' ); ?>
+				<?php echo esc_html__( 'Muara Bungo, Jambi', 'sakral-media' ); ?>
 			</span>
 			<span class="bt-topbar-date"><?php echo esc_html( date_i18n( 'l, j F Y' ) ); ?></span>
 		</div>
 	</div>
 	<?php
 }
-add_action( 'generate_before_header', 'bungotoday_render_top_strip' );
+add_action( 'generate_before_header', 'sakral_media_render_top_strip' );
 
 /**
  * Menampilkan kotak pencarian ringkas di sisi kanan header untuk layar desktop.
  */
-function bungotoday_render_header_search() {
+function sakral_media_render_header_search() {
 	?>
 	<div class="bt-header-search">
 		<form role="search" method="get" class="bt-search-form" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<label class="screen-reader-text" for="bt-header-search-input">
-				<?php esc_html_e( 'Cari berita', 'bungotoday' ); ?>
+				<?php esc_html_e( 'Cari berita', 'sakral-media' ); ?>
 			</label>
 			<input
 				id="bt-header-search-input"
@@ -146,21 +146,21 @@ function bungotoday_render_header_search() {
 				class="bt-search-input"
 				name="s"
 				value="<?php echo esc_attr( get_search_query() ); ?>"
-				placeholder="<?php esc_attr_e( 'Cari berita Muara Bungo...', 'bungotoday' ); ?>"
+				placeholder="<?php esc_attr_e( 'Cari berita Muara Bungo...', 'sakral-media' ); ?>"
 			/>
 			<button type="submit" class="bt-search-submit">
-				<?php esc_html_e( 'Cari', 'bungotoday' ); ?>
+				<?php esc_html_e( 'Cari', 'sakral-media' ); ?>
 			</button>
 		</form>
 	</div>
 	<?php
 }
-add_action( 'generate_after_header_content', 'bungotoday_render_header_search' );
+add_action( 'generate_after_header_content', 'sakral_media_render_header_search' );
 
 /**
  * Menampilkan bagian footer redaksi 3 kolom sebelum baris hak cipta.
  */
-function bungotoday_render_footer_columns() {
+function sakral_media_render_footer_columns() {
 	$categories = get_categories(
 		array(
 			'orderby'    => 'term_id',
@@ -170,7 +170,7 @@ function bungotoday_render_footer_columns() {
 		)
 	);
 	?>
-	<section class="bt-footer-main" aria-label="<?php esc_attr_e( 'Informasi Portal Berita', 'bungotoday' ); ?>">
+	<section class="bt-footer-main" aria-label="<?php esc_attr_e( 'Informasi Portal Berita', 'sakral-media' ); ?>">
 		<div class="grid-container bt-footer-grid">
 			<div class="bt-footer-brand">
 				<a class="bt-footer-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
@@ -178,12 +178,12 @@ function bungotoday_render_footer_columns() {
 					<span><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
 				</a>
 				<p class="bt-footer-desc">
-					<?php esc_html_e( 'Portal berita daerah Muara Bungo, Jambi. Menyajikan informasi cepat, akurat, dan tepercaya untuk warga.', 'bungotoday' ); ?>
+					<?php esc_html_e( 'Portal berita daerah Muara Bungo, Jambi. Menyajikan informasi cepat, akurat, dan tepercaya untuk warga.', 'sakral-media' ); ?>
 				</p>
 			</div>
 
 			<div class="bt-footer-col">
-				<h2 class="bt-footer-heading"><?php esc_html_e( 'Kanal Berita', 'bungotoday' ); ?></h2>
+				<h2 class="bt-footer-heading"><?php esc_html_e( 'Kanal Berita', 'sakral-media' ); ?></h2>
 				<?php if ( ! empty( $categories ) ) : ?>
 					<ul class="bt-footer-links bt-footer-links--two-col">
 						<?php foreach ( $categories as $category ) : ?>
@@ -198,7 +198,7 @@ function bungotoday_render_footer_columns() {
 			</div>
 
 			<div class="bt-footer-col">
-				<h2 class="bt-footer-heading"><?php esc_html_e( 'Redaksi & Informasi', 'bungotoday' ); ?></h2>
+				<h2 class="bt-footer-heading"><?php esc_html_e( 'Redaksi & Informasi', 'sakral-media' ); ?></h2>
 				<?php
 				if ( has_nav_menu( 'footer' ) ) {
 					wp_nav_menu(
@@ -212,8 +212,8 @@ function bungotoday_render_footer_columns() {
 				} else {
 					?>
 					<ul class="bt-footer-links">
-						<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Beranda', 'bungotoday' ); ?></a></li>
-						<li><a href="<?php echo esc_url( home_url( '/?s=' ) ); ?>"><?php esc_html_e( 'Pencarian Berita', 'bungotoday' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Beranda', 'sakral-media' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/?s=' ) ); ?>"><?php esc_html_e( 'Pencarian Berita', 'sakral-media' ); ?></a></li>
 					</ul>
 					<?php
 				}
@@ -223,22 +223,22 @@ function bungotoday_render_footer_columns() {
 	</section>
 	<?php
 }
-add_action( 'generate_footer', 'bungotoday_render_footer_columns', 5 );
+add_action( 'generate_footer', 'sakral_media_render_footer_columns', 5 );
 
 /**
- * Mengatur teks hak cipta footer BungoToday.
+ * Mengatur teks hak cipta footer Sakral Media.
  *
  * @return string
  */
-function bungotoday_copyright() {
+function sakral_media_copyright() {
 	return sprintf(
 		'<span class="copyright">&copy; %1$s %2$s</span> &middot; %3$s',
 		esc_html( wp_date( 'Y' ) ),
 		esc_html( get_bloginfo( 'name' ) ),
-		esc_html__( 'Muara Bungo, Jambi', 'bungotoday' )
+		esc_html__( 'Muara Bungo, Jambi', 'sakral-media' )
 	);
 }
-add_filter( 'generate_copyright', 'bungotoday_copyright' );
+add_filter( 'generate_copyright', 'sakral_media_copyright' );
 
 /**
  * Menggunakan tata letak lebar penuh di beranda agar grid Berita Terbaru dan Terpopuler rapi.
@@ -246,13 +246,13 @@ add_filter( 'generate_copyright', 'bungotoday_copyright' );
  * @param string $layout Tata letak sidebar GeneratePress.
  * @return string
  */
-function bungotoday_home_sidebar_layout( $layout ) {
+function sakral_media_home_sidebar_layout( $layout ) {
 	if ( is_home() ) {
 		return 'no-sidebar';
 	}
 	return $layout;
 }
-add_filter( 'generate_sidebar_layout', 'bungotoday_home_sidebar_layout' );
+add_filter( 'generate_sidebar_layout', 'sakral_media_home_sidebar_layout' );
 
 /**
  * Menggunakan tata letak lebar penuh pada halaman statis.
@@ -260,21 +260,21 @@ add_filter( 'generate_sidebar_layout', 'bungotoday_home_sidebar_layout' );
  * @param string $layout Tata letak sidebar GeneratePress.
  * @return string
  */
-function bungotoday_page_sidebar_layout( $layout ) {
+function sakral_media_page_sidebar_layout( $layout ) {
 	if ( is_page() ) {
 		return 'no-sidebar';
 	}
 
 	return $layout;
 }
-add_filter( 'generate_sidebar_layout', 'bungotoday_page_sidebar_layout' );
+add_filter( 'generate_sidebar_layout', 'sakral_media_page_sidebar_layout' );
 
 /**
  * Mengurutkan arsip kategori, tag, dan hasil pencarian terbaru lebih dahulu.
  *
  * @param WP_Query $query Query WordPress saat ini.
  */
-function bungotoday_order_public_listing_queries( $query ) {
+function sakral_media_order_public_listing_queries( $query ) {
 	if ( is_admin() || ! $query->is_main_query() ) {
 		return;
 	}
@@ -284,7 +284,7 @@ function bungotoday_order_public_listing_queries( $query ) {
 		$query->set( 'order', 'DESC' );
 	}
 }
-add_action( 'pre_get_posts', 'bungotoday_order_public_listing_queries' );
+add_action( 'pre_get_posts', 'sakral_media_order_public_listing_queries' );
 
 /**
  * Mengambil kategori utama dari suatu artikel.
@@ -292,7 +292,7 @@ add_action( 'pre_get_posts', 'bungotoday_order_public_listing_queries' );
  * @param int $post_id ID artikel.
  * @return WP_Term|null
  */
-function bungotoday_get_primary_category( $post_id ) {
+function sakral_media_get_primary_category( $post_id ) {
 	$categories = get_the_category( $post_id );
 	if ( empty( $categories ) || is_wp_error( $categories ) ) {
 		return null;
@@ -306,7 +306,7 @@ function bungotoday_get_primary_category( $post_id ) {
  * @param int    $post_id ID artikel.
  * @param string $size    Ukuran gambar WordPress.
  */
-function bungotoday_render_post_thumb( $post_id, $size = 'medium_large' ) {
+function sakral_media_render_post_thumb( $post_id, $size = 'medium_large' ) {
 	if ( has_post_thumbnail( $post_id ) ) {
 		echo get_the_post_thumbnail(
 			$post_id,
@@ -332,7 +332,7 @@ function bungotoday_render_post_thumb( $post_id, $size = 'medium_large' ) {
  * @param int     $word_limit Batas jumlah kata.
  * @return string
  */
-function bungotoday_get_short_excerpt( $post, $word_limit = 20 ) {
+function sakral_media_get_short_excerpt( $post, $word_limit = 20 ) {
 	$raw = has_excerpt( $post ) ? $post->post_excerpt : $post->post_content;
 	return wp_trim_words( wp_strip_all_tags( strip_shortcodes( $raw ) ), $word_limit, '&hellip;' );
 }

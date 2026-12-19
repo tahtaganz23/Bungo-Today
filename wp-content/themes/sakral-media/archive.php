@@ -1,8 +1,8 @@
 <?php
 /**
- * Template arsip kategori dan tag BungoToday (F03).
+ * Template arsip kategori dan tag Sakral Media (F03).
  *
- * @package BungoToday
+ * @package Sakral Media
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -36,12 +36,12 @@ get_header();
 						the_post();
 
 						$post_id   = get_the_ID();
-						$item_cat  = bungotoday_get_primary_category( $post_id );
+						$item_cat  = sakral_media_get_primary_category( $post_id );
 						$author    = get_the_author_meta( 'display_name', get_post_field( 'post_author', $post_id ) );
 						?>
 						<article <?php post_class( 'bt-news-card' ); ?>>
 							<a class="bt-news-media" href="<?php echo esc_url( get_permalink() ); ?>">
-								<?php bungotoday_render_post_thumb( $post_id, 'medium_large' ); ?>
+								<?php sakral_media_render_post_thumb( $post_id, 'medium_large' ); ?>
 							</a>
 							<div class="bt-news-body">
 								<?php if ( $item_cat ) : ?>
@@ -55,7 +55,7 @@ get_header();
 									</a>
 								</h2>
 								<p class="bt-news-excerpt">
-									<?php echo wp_kses_post( bungotoday_get_short_excerpt( get_post(), 16 ) ); ?>
+									<?php echo wp_kses_post( sakral_media_get_short_excerpt( get_post(), 16 ) ); ?>
 								</p>
 								<div class="bt-meta">
 									<span><?php echo esc_html( $author ); ?></span>
@@ -75,17 +75,17 @@ get_header();
 						array(
 							'mid_size'           => 1,
 							'end_size'           => 1,
-							'prev_text'          => esc_html__( 'Sebelumnya', 'bungotoday' ),
-							'next_text'          => esc_html__( 'Berikutnya', 'bungotoday' ),
-							'screen_reader_text' => esc_html__( 'Navigasi halaman arsip', 'bungotoday' ),
+							'prev_text'          => esc_html__( 'Sebelumnya', 'sakral-media' ),
+							'next_text'          => esc_html__( 'Berikutnya', 'sakral-media' ),
+							'screen_reader_text' => esc_html__( 'Navigasi halaman arsip', 'sakral-media' ),
 						)
 					);
 					?>
 				</div>
 			<?php else : ?>
 				<section class="bt-empty-state">
-					<h2><?php esc_html_e( 'Belum ada berita di kanal ini', 'bungotoday' ); ?></h2>
-					<p><?php esc_html_e( 'Silakan kembali lagi nanti untuk membaca berita terbaru.', 'bungotoday' ); ?></p>
+					<h2><?php esc_html_e( 'Belum ada berita di kanal ini', 'sakral-media' ); ?></h2>
+					<p><?php esc_html_e( 'Silakan kembali lagi nanti untuk membaca berita terbaru.', 'sakral-media' ); ?></p>
 				</section>
 			<?php endif; ?>
 		</div>

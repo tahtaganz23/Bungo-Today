@@ -1,10 +1,10 @@
-# Implementation Plan: BungoToday
+# Implementation Plan: Sakral Media
 
 Acuan: PRD v1.1. Stack: WordPress, child theme dari GeneratePress, dikerjakan bersama AI agent.
 
 ## Aturan kerja untuk AI agent (salin ke `CLAUDE.md`)
 - Jangan ubah file inti WordPress, tema induk, atau plugin pihak ketiga.
-- Kode tampilan di child theme `bungotoday`; logika di plugin `bungotoday-core`.
+- Kode tampilan di child theme `sakral-media`; logika di plugin `sakral-media-core`.
 - Sanitasi semua input, escape semua output, pakai nonce untuk aksi.
 - Satu fitur per sesi. Tulis rencana dulu, tunggu persetujuan, baru kerjakan.
 - Jangan simpan password atau kunci di repository.
@@ -12,12 +12,12 @@ Acuan: PRD v1.1. Stack: WordPress, child theme dari GeneratePress, dikerjakan be
 
 ## Struktur repository
 ```
-bungotoday/
+sakral_media/
 ├── CLAUDE.md
 ├── docs/            (PRD, rencana ini, desain)
 ├── wp-content/
-│   ├── themes/bungotoday/
-│   └── plugins/bungotoday-core/
+│   ├── themes/sakral-media/
+│   └── plugins/sakral-media-core/
 └── .gitignore
 ```
 

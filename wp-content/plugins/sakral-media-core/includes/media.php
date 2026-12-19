@@ -1,8 +1,8 @@
 <?php
 /**
- * Pengelolaan gambar untuk berita BungoToday.
+ * Pengelolaan gambar untuk berita Sakral Media.
  *
- * @package BungoToday_Core
+ * @package Sakral Media_Core
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param array $upload Informasi file hasil unggah.
  * @return array
  */
-function bungotoday_core_compress_uploaded_image( $upload ) {
+function sakral_media_core_compress_uploaded_image( $upload ) {
 	if ( ! empty( $upload['error'] ) || empty( $upload['file'] ) || ! is_file( $upload['file'] ) ) {
 		return $upload;
 	}
@@ -33,7 +33,7 @@ function bungotoday_core_compress_uploaded_image( $upload ) {
 	}
 
 	$editor->set_quality( 82 );
-	$temp_file = wp_tempnam( 'bungotoday-image-' );
+	$temp_file = wp_tempnam( 'sakral_media-image-' );
 	if ( ! $temp_file ) {
 		return $upload;
 	}
@@ -53,7 +53,7 @@ function bungotoday_core_compress_uploaded_image( $upload ) {
 	wp_delete_file( $temp_file );
 	return $upload;
 }
-add_filter( 'wp_handle_upload', 'bungotoday_core_compress_uploaded_image', 10, 1 );
+add_filter( 'wp_handle_upload', 'sakral_media_core_compress_uploaded_image', 10, 1 );
 
 /**
  * Menetapkan kualitas untuk ukuran gambar turunan yang dibuat WordPress.
@@ -62,13 +62,13 @@ add_filter( 'wp_handle_upload', 'bungotoday_core_compress_uploaded_image', 10, 1
  * @param string $mime_type Jenis MIME gambar.
  * @return int
  */
-function bungotoday_core_image_output_quality( $quality, $mime_type ) {
+function sakral_media_core_image_output_quality( $quality, $mime_type ) {
 	if ( in_array( $mime_type, array( 'image/jpeg', 'image/png', 'image/webp' ), true ) ) {
 		return 82;
 	}
 	return $quality;
 }
-add_filter( 'wp_editor_set_quality', 'bungotoday_core_image_output_quality', 10, 2 );
+add_filter( 'wp_editor_set_quality', 'sakral_media_core_image_output_quality', 10, 2 );
 
 /**
  * Mengumpulkan ID lampiran gambar yang digunakan di gambar unggulan dan isi artikel.
@@ -77,7 +77,7 @@ add_filter( 'wp_editor_set_quality', 'bungotoday_core_image_output_quality', 10,
  * @param string $content Isi artikel.
  * @return int[]
  */
-function bungotoday_core_get_used_image_ids( $post_id, $content, $extra_image_ids = array(), $thumbnail_override = null ) {
+function sakral_media_core_get_used_image_ids( $post_id, $content, $extra_image_ids = array(), $thumbnail_override = null ) {
 	$image_ids = array();
 	$thumbnail = null === $thumbnail_override ? get_post_thumbnail_id( $post_id ) : absint( $thumbnail_override );
 	if ( null === $thumbnail_override && isset( $_POST['_thumbnail_id'] ) ) {
@@ -123,21 +123,21 @@ function bungotoday_core_get_used_image_ids( $post_id, $content, $extra_image_id
  * @param string $content Isi artikel.
  * @return string
  */
-function bungotoday_core_get_media_validation_error( $post_id, $content, $source_override = null, $extra_image_ids = array(), $thumbnail_override = null ) {
-	$image_ids = bungotoday_core_get_used_image_ids( $post_id, $content, $extra_image_ids, $thumbnail_override );
+function sakral_media_core_get_media_validation_error( $post_id, $content, $source_override = null, $extra_image_ids = array(), $thumbnail_override = null ) {
+	$image_ids = sakral_media_core_get_used_image_ids( $post_id, $content, $extra_image_ids, $thumbnail_override );
 	if ( empty( $image_ids ) ) {
 		return '';
 	}
 
 	$photo_source = null === $source_override ? get_post_meta( $post_id, '_bungotoday_photo_source', true ) : $source_override;
 	if ( '' === trim( (string) $photo_source ) ) {
-		return __( 'Isi sumber foto artikel sebelum menerbitkannya.', 'bungotoday-core' );
+		return __( 'Isi sumber foto artikel sebelum menerbitkannya.', 'sakral-media-core' );
 	}
 
 	foreach ( $image_ids as $image_id ) {
 		$alt_text = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
 		if ( '' === trim( (string) $alt_text ) ) {
-			return __( 'Isi teks alternatif untuk setiap gambar yang digunakan sebelum menerbitkan artikel.', 'bungotoday-core' );
+			return __( 'Isi teks alternatif untuk setiap gambar yang digunakan sebelum menerbitkan artikel.', 'sakral-media-core' );
 		}
 	}
 
@@ -151,23 +151,23 @@ function bungotoday_core_get_media_validation_error( $post_id, $content, $source
  * @param array $postarr Data artikel mentah.
  * @return array
  */
-function bungotoday_core_require_article_image_metadata( $data, $postarr ) {
+function sakral_media_core_require_article_image_metadata( $data, $postarr ) {
 	if ( 'post' !== $data['post_type'] || ! in_array( $data['post_status'], array( 'publish', 'future' ), true ) ) {
 		return $data;
 	}
 
 	$post_id = isset( $postarr['ID'] ) ? absint( $postarr['ID'] ) : 0;
-	$source  = isset( $_POST['bungotoday_photo_source'] )
-		? sanitize_text_field( wp_unslash( $_POST['bungotoday_photo_source'] ) )
+	$source  = isset( $_POST['sakral_media_photo_source'] )
+		? sanitize_text_field( wp_unslash( $_POST['sakral_media_photo_source'] ) )
 		: null;
-	$error   = bungotoday_core_get_media_validation_error( $post_id, $data['post_content'], $source );
+	$error   = sakral_media_core_get_media_validation_error( $post_id, $data['post_content'], $source );
 	if ( '' !== $error ) {
 		$data['post_status'] = 'draft';
-		set_transient( 'bungotoday_core_media_error_' . get_current_user_id(), $error, MINUTE_IN_SECONDS );
+		set_transient( 'sakral_media_core_media_error_' . get_current_user_id(), $error, MINUTE_IN_SECONDS );
 	}
 	return $data;
 }
-add_filter( 'wp_insert_post_data', 'bungotoday_core_require_article_image_metadata', 10, 2 );
+add_filter( 'wp_insert_post_data', 'sakral_media_core_require_article_image_metadata', 10, 2 );
 
 /**
  * Memvalidasi penerbitan melalui REST API, termasuk editor blok.
@@ -176,7 +176,7 @@ add_filter( 'wp_insert_post_data', 'bungotoday_core_require_article_image_metada
  * @param WP_REST_Request       $request Permintaan REST.
  * @return WP_Post|WP_Error|null
  */
-function bungotoday_core_validate_rest_article_media( $prepared_post, $request ) {
+function sakral_media_core_validate_rest_article_media( $prepared_post, $request ) {
 	if ( is_wp_error( $prepared_post ) || ! $prepared_post instanceof WP_Post || ! in_array( $prepared_post->post_status, array( 'publish', 'future' ), true ) ) {
 		return $prepared_post;
 	}
@@ -187,10 +187,10 @@ function bungotoday_core_validate_rest_article_media( $prepared_post, $request )
 	$meta                 = $request->get_param( 'meta' );
 	if ( is_array( $meta ) && isset( $meta['_bungotoday_photo_source'] ) ) {
 		$source_override = sanitize_text_field( $meta['_bungotoday_photo_source'] );
-	} elseif ( null !== $request->get_param( 'bungotoday_photo_source' ) ) {
-		$source_override = sanitize_text_field( $request->get_param( 'bungotoday_photo_source' ) );
+	} elseif ( null !== $request->get_param( 'sakral_media_photo_source' ) ) {
+		$source_override = sanitize_text_field( $request->get_param( 'sakral_media_photo_source' ) );
 	}
-	$error = bungotoday_core_get_media_validation_error(
+	$error = sakral_media_core_get_media_validation_error(
 		$prepared_post->ID,
 		$prepared_post->post_content,
 		$source_override,
@@ -198,24 +198,24 @@ function bungotoday_core_validate_rest_article_media( $prepared_post, $request )
 		$featured_media
 	);
 	if ( '' !== $error ) {
-		return new WP_Error( 'bungotoday_incomplete_article_media', $error, array( 'status' => 400 ) );
+		return new WP_Error( 'sakral_media_incomplete_article_media', $error, array( 'status' => 400 ) );
 	}
 	return $prepared_post;
 }
-add_filter( 'rest_pre_insert_post', 'bungotoday_core_validate_rest_article_media', 10, 2 );
+add_filter( 'rest_pre_insert_post', 'sakral_media_core_validate_rest_article_media', 10, 2 );
 
 /**
  * Menampilkan pesan validasi pada dashboard setelah penyimpanan klasik.
  */
-function bungotoday_core_media_validation_admin_notice() {
+function sakral_media_core_media_validation_admin_notice() {
 	$user_id = get_current_user_id();
-	$error   = get_transient( 'bungotoday_core_media_error_' . $user_id );
+	$error   = get_transient( 'sakral_media_core_media_error_' . $user_id );
 	if ( empty( $error ) ) {
 		return;
 	}
-	delete_transient( 'bungotoday_core_media_error_' . $user_id );
+	delete_transient( 'sakral_media_core_media_error_' . $user_id );
 	?>
 	<div class="notice notice-error"><p><?php echo esc_html( $error ); ?></p></div>
 	<?php
 }
-add_action( 'admin_notices', 'bungotoday_core_media_validation_admin_notice' );
+add_action( 'admin_notices', 'sakral_media_core_media_validation_admin_notice' );
