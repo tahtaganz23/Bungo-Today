@@ -1,12 +1,12 @@
 /*
  Theme Name:   Sakral Media
- Theme URI:    https://sakral_media.test
+ Theme URI:    https://sakralmedia.test
  Description:  Child theme GeneratePress untuk portal berita lokal Sakral Media.
  Author:       Sakral Media
  Template:     generatepress
  Version:      0.1.0
  Requires PHP: 8.3
- Text Domain:  sakral_media
+ Text Domain:  sakral-media
 */
 
 :root {
@@ -913,6 +913,52 @@ input:focus-visible {
 	font-size: 15px;
 	line-height: 1.65;
 	overflow-wrap: anywhere;
+}
+
+/* Redaksi Sakral Media */
+.sm-auth-card,
+.sm-workspace-card {
+	max-width: 900px;
+	margin: 28px auto;
+	padding: clamp(20px, 4vw, 32px);
+	border: 1px solid var(--bt-border);
+	border-radius: var(--bt-radius);
+	background: var(--bt-surface);
+	box-shadow: 0 8px 24px rgb(17 24 39 / 5%);
+}
+
+.sm-auth-card { max-width: 440px; }
+.sm-auth-card h2,
+.sm-workspace-card h2 { margin: 0 0 20px; color: var(--bt-ink); }
+.sm-auth-card form,
+.sm-workspace-card form { display: grid; gap: 16px; }
+.sm-auth-card label,
+.sm-workspace-card label { display: grid; gap: 7px; font-weight: 650; }
+.sm-auth-card input,
+.sm-workspace-card input,
+.sm-workspace-card textarea {
+	width: 100%;
+	padding: 11px 12px;
+	border: 1px solid var(--bt-border);
+	border-radius: 7px;
+	background: #fff;
+	color: var(--bt-ink);
+}
+.sm-login-error { padding: 12px; border-left: 4px solid var(--bt-red); background: var(--bt-red-soft); }
+.sm-button { width: fit-content; padding: 11px 18px; border: 0; border-radius: 7px; background: var(--bt-red); color: #fff; font-weight: 700; cursor: pointer; }
+.sm-button:hover { background: var(--bt-red-dark); }
+.sm-workspace { max-width: 1100px; margin: 0 auto; }
+.sm-workspace-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 28px auto; }
+.sm-workspace-header h1 { margin: 0; }
+.sm-eyebrow { margin: 0 0 6px; color: var(--bt-red); font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+.sm-logout { color: var(--bt-red); font-weight: 700; }
+.sm-table-wrap { overflow-x: auto; }
+.sm-post-table { width: 100%; border-collapse: collapse; }
+.sm-post-table th, .sm-post-table td { padding: 12px; border-bottom: 1px solid var(--bt-border); text-align: left; }
+.sm-post-table th { color: var(--bt-muted); font-size: 13px; }
+@media (max-width: 600px) {
+	.sm-workspace-header { align-items: flex-start; }
+	.sm-post-table { min-width: 540px; }
 }
 
 .bt-article-categories {

@@ -12,7 +12,7 @@ Acuan: PRD v1.1. Stack: WordPress, child theme dari GeneratePress, dikerjakan be
 
 ## Struktur repository
 ```
-sakral_media/
+sakral-media/
 ├── CLAUDE.md
 ├── docs/            (PRD, rencana ini, desain)
 ├── wp-content/

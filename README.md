@@ -53,7 +53,7 @@ Dokumentasi acuan:
 │   ├── plugins/
 │   │   └── sakral-media-core/
 │   └── themes/
-│       └── sakral_media/
+│       └── sakral-media/
 ├── AGENTS.md
 ├── LICENSE
 └── README.md
