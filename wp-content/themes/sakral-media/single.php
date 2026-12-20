@@ -168,12 +168,6 @@ get_header();
 								target="_blank"
 								rel="noopener noreferrer"
 							><?php sakral_media_social_icon( 'facebook' ); ?> <?php esc_html_e( 'Facebook', 'sakral-media' ); ?></a>
-							<a
-								class="bt-share-button"
-								href="<?php echo esc_url( 'https://twitter.com/intent/tweet?text=' . rawurlencode( $title ) . '&url=' . rawurlencode( $permalink ) ); ?>"
-								target="_blank"
-								rel="noopener noreferrer"
-							><?php esc_html_e( 'X', 'sakral-media' ); ?></a>
 							<button
 								class="bt-share-button bt-share-copy"
 								type="button"
