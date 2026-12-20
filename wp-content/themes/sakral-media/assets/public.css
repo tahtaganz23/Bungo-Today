@@ -65,16 +65,49 @@ body, body.separate-containers { background: #fff; color: var(--sm-ink); }
 }
 .sm-public-nav a {
 	display: inline-flex;
+	position: relative;
+	flex: none;
 	align-items: center;
 	min-height: 48px;
-	border-bottom: 3px solid transparent;
 	color: var(--sm-ink);
 	font-size: 16px;
 	font-weight: 500;
+	text-decoration: none;
+	transition: color 160ms ease, background-color 160ms ease;
 }
-.sm-public-nav a[aria-current="page"] { font-weight: 700; border-color: var(--sm-blue); }
-.sm-public-nav a:hover, .sm-news-home a:hover { color: var(--sm-red); text-decoration: underline; }
+.sm-public-nav a::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 3px;
+	background: var(--sm-red);
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 180ms ease;
+	pointer-events: none;
+}
+.sm-public-nav a[aria-current="page"] { color: var(--sm-blue); font-weight: 700; }
+.sm-public-nav a[aria-current="page"]::after { background: var(--sm-blue); transform: scaleX(1); }
+.sm-public-nav a:focus-visible {
+	outline: 2px solid var(--sm-blue);
+	outline-offset: -3px;
+}
+.sm-public-nav a:focus-visible::after { transform: scaleX(1); }
+.sm-public-nav a:active { background-color: var(--sm-light); }
+.sm-public-nav a:not([aria-current="page"]):active::after { transform: scaleX(.9); }
+@media (hover: hover) and (pointer: fine) {
+	.sm-public-nav a:hover { color: var(--sm-red); text-decoration: none; }
+	.sm-public-nav a:hover::after { transform: scaleX(1); }
+	.sm-public-nav a[aria-current="page"]:hover { color: var(--sm-blue); }
+}
+.sm-news-home a:hover { color: var(--sm-red); text-decoration: underline; }
 .sm-public-header a:focus-visible { outline-color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+	.sm-public-nav a, .sm-public-nav a::after { transition: none; }
+}
 
 body #page { max-width: none; width: 100%; }
 body #page .site-content {
