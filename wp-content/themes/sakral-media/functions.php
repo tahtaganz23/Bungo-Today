@@ -23,6 +23,52 @@ function sakral_media_theme_setup() {
 }
 add_action( 'after_setup_theme', 'sakral_media_theme_setup' );
 
+/** Baca meta artikel, termasuk data lama yang belum dimigrasikan. */
+function sakral_media_get_meta( $post_id, $key ) {
+	return function_exists( 'sakral_media_core_get_meta' )
+		? sakral_media_core_get_meta( $post_id, $key )
+		: get_post_meta( $post_id, $key, true );
+}
+
+/** Muat gaya publik Sakral Media setelah gaya tema. */
+function sakral_media_enqueue_public_style() {
+	$file = get_stylesheet_directory() . '/assets/public.css';
+	wp_enqueue_style( 'sakral-media-public', get_stylesheet_directory_uri() . '/assets/public.css', array(), (string) filemtime( $file ) );
+}
+add_action( 'wp_enqueue_scripts', 'sakral_media_enqueue_public_style', 100 );
+
+/** Gunakan footer publik sederhana sesuai referensi. */
+function sakral_media_setup_public_footer() {
+	remove_action( 'generate_footer', 'sakral_media_render_footer_columns', 5 );
+	remove_action( 'generate_footer', 'generate_construct_footer_widgets', 5 );
+	remove_action( 'generate_footer', 'generate_construct_footer', 10 );
+}
+add_action( 'after_setup_theme', 'sakral_media_setup_public_footer', 20 );
+
+/** Tampilkan tautan informasi yang tersedia di situs. */
+function sakral_media_public_footer() {
+	$links = array();
+	foreach ( array( 'tentang' => 'Tentang', 'redaksi' => 'Redaksi', 'kontak' => 'Kontak', 'pedoman-media-siber' => 'Pedoman Media Siber' ) as $slug => $label ) {
+		$page = get_page_by_path( $slug );
+		if ( $page && 'publish' === $page->post_status ) {
+			$links[ $label ] = get_permalink( $page );
+		}
+	}
+	$privacy = get_privacy_policy_url();
+	if ( $privacy ) {
+		$links['Kebijakan Privasi'] = $privacy;
+	}
+	?>
+	<div class="sm-public-footer">
+		<strong>Sakral Media</strong>
+		<?php foreach ( $links as $label => $url ) : ?>
+			<span aria-hidden="true"> · </span><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a>
+		<?php endforeach; ?>
+	</div>
+	<?php
+}
+add_action( 'generate_footer', 'sakral_media_public_footer', 10 );
+
 /**
  * Mengatur default tata letak dan palet global GeneratePress untuk Sakral Media.
  *

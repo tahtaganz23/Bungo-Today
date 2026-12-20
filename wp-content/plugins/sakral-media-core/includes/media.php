@@ -74,7 +74,7 @@ add_filter( 'wp_editor_set_quality', 'sakral_media_core_image_output_quality', 1
 function sakral_media_core_register_photo_source_meta() {
 	register_post_meta(
 		'post',
-		'_bungotoday_photo_source',
+		'_sakral_media_photo_source',
 		array(
 			'type'              => 'string',
 			'single'            => true,
@@ -179,7 +179,7 @@ function sakral_media_core_get_media_validation_error( $post_id, $content, $sour
 		return '';
 	}
 
-	$photo_source = null === $source_override ? get_post_meta( $post_id, '_bungotoday_photo_source', true ) : $source_override;
+	$photo_source = null === $source_override ? sakral_media_core_get_meta( $post_id, '_sakral_media_photo_source' ) : $source_override;
 	if ( '' === trim( (string) $photo_source ) ) {
 		return __( 'Isi sumber foto artikel sebelum menerbitkannya.', 'sakral-media-core' );
 	}
@@ -255,12 +255,12 @@ function sakral_media_core_validate_rest_article_media( $prepared_post, $request
 	$post_id = isset( $prepared_post->ID ) ? absint( $prepared_post->ID ) : absint( $request->get_param( 'id' ) );
 	$meta    = $request->get_param( 'meta' );
 	$source  = null;
-	if ( is_array( $meta ) && array_key_exists( '_bungotoday_photo_source', $meta ) ) {
-		$can_edit = $post_id ? current_user_can( 'edit_post_meta', $post_id, '_bungotoday_photo_source' ) : current_user_can( 'edit_posts' );
-		if ( ! $can_edit || ! is_string( $meta['_bungotoday_photo_source'] ) ) {
+	if ( is_array( $meta ) && array_key_exists( '_sakral_media_photo_source', $meta ) ) {
+		$can_edit = $post_id ? current_user_can( 'edit_post_meta', $post_id, '_sakral_media_photo_source' ) : current_user_can( 'edit_posts' );
+		if ( ! $can_edit || ! is_string( $meta['_sakral_media_photo_source'] ) ) {
 			return new WP_Error( 'sakral_media_invalid_photo_source', __( 'Sumber foto tidak dapat disimpan.', 'sakral-media-core' ), array( 'status' => 403 ) );
 		}
-		$source = sanitize_text_field( $meta['_bungotoday_photo_source'] );
+		$source = sanitize_text_field( $meta['_sakral_media_photo_source'] );
 	}
 	$error = sakral_media_core_get_media_validation_error(
 		$post_id,

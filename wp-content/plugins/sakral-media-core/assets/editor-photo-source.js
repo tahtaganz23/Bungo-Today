@@ -14,12 +14,12 @@
 			}
 
 			var meta = editor.getEditedPostAttribute('meta') || {};
-			if (meta._bungotoday_photo_source === event.target.value) {
+			if (meta._sakral_media_photo_source === event.target.value) {
 				return;
 			}
 
 			actions.editPost({
-				meta: Object.assign({}, meta, { _bungotoday_photo_source: event.target.value })
+				meta: Object.assign({}, meta, { _sakral_media_photo_source: event.target.value })
 			});
 		}
 

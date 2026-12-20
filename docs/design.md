@@ -1,6 +1,6 @@
 ---
 version: "alpha"
-name: "Swiss Design Gráfico"
+name: "Sakral Media"
 description: "Swiss graphic design landing page. Ideal for landing pages, saas. AI-ready template."
 colors:
   primary: "#D82C2C"
@@ -28,6 +28,14 @@ components:
     textColor: "{colors.neutral}"
     padding: 12px
 ---
+
+## Tampilan publik Sakral Media
+
+Referensi beranda dan artikel mengikuti HTML desain Sakral Media. Header memakai nama situs, tanggal, lokasi, dan pencarian. Navigasi memuat Beranda, Daerah, Pemerintahan, Hukum, Ekonomi, Pendidikan, Olahraga, dan Budaya.
+
+Beranda menampilkan headline, daftar Terpopuler, ruang iklan, dan grid Berita terbaru. Artikel menampilkan kategori, judul, penulis, tanggal, foto dan sumbernya, isi, ralat, tombol berbagi, serta berita terkait. Tata letak menyesuaikan layar kecil.
+
+Pengelolaan berita dan pengguna tetap melalui dashboard bawaan WordPress. Desain publik tidak diterapkan pada panel admin atau redaksi.
 
 ## Overview
 

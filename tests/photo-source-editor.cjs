@@ -17,10 +17,10 @@ const document = { addEventListener: (name, callback) => { listeners[name] = cal
 const script = fs.readFileSync(path.join(__dirname, '../wp-content/plugins/sakral-media-core/assets/editor-photo-source.js'), 'utf8');
 vm.runInNewContext(script, { window: { wp }, document });
 listeners.input({ target: { id: 'sakral_media_photo_source', value: 'Dokumentasi Redaksi' } });
-assert.equal(meta._bungotoday_photo_source, 'Dokumentasi Redaksi');
+assert.equal(meta._sakral_media_photo_source, 'Dokumentasi Redaksi');
 assert.equal(meta.other_field, 'tetap ada');
 listeners.change({ target: { id: 'sakral_media_photo_source', value: 'Dokumentasi Redaksi' } });
 assert.equal(updates, 1);
 listeners.input({ target: { id: 'sakral_media_photo_source', value: '' } });
-assert.equal(meta._bungotoday_photo_source, '');
+assert.equal(meta._sakral_media_photo_source, '');
 console.log('Uji sinkronisasi editor lolos.');

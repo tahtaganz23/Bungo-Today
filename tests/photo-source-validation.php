@@ -28,11 +28,13 @@ function get_post_type( $id ) { return in_array( $id, array( 10, 11 ), true ) ? 
 function get_post_mime_type( $id ) { return 'image/jpeg'; }
 function parse_blocks( $content ) { return array(); }
 function get_post_meta( $id, $key, $single ) { return $GLOBALS['meta'][ $id ][ $key ] ?? ''; }
+function metadata_exists( $type, $id, $key ) { return array_key_exists( $key, $GLOBALS['meta'][ $id ] ?? array() ); }
 function wp_unslash( $v ) { return $v; }
 function wp_verify_nonce( $v, $action ) { return 'valid' === $v; }
 function get_current_user_id() { return 1; }
 function set_transient( ...$args ) { $GLOBALS['error_notice'] = $args[1]; }
 
+require dirname( __DIR__ ) . '/wp-content/plugins/sakral-media-core/includes/branding-migration.php';
 require dirname( __DIR__ ) . '/wp-content/plugins/sakral-media-core/includes/media.php';
 
 function expect_test( $condition, $message ) {
@@ -47,13 +49,13 @@ expect_test( ! empty( $registered_meta['show_in_rest'] ), 'meta tersedia melalui
 $thumbnails = array( 5 => 10 );
 $meta = array( 10 => array( '_wp_attachment_image_alt' => 'Jalan di Muara Bungo' ) );
 $post = (object) array( 'ID' => 5, 'post_status' => 'publish', 'post_content' => 'Berita' );
-$request = new Test_Request( array( 'id' => 5, 'meta' => array( '_bungotoday_photo_source' => ' Dokumentasi Redaksi ' ) ) );
+$request = new Test_Request( array( 'id' => 5, 'meta' => array( '_sakral_media_photo_source' => ' Dokumentasi Redaksi ' ) ) );
 expect_test( $post === sakral_media_core_validate_rest_article_media( $post, $request ), 'sumber baru diterima' );
 $data = array( 'post_type' => 'post', 'post_status' => 'publish', 'post_content' => 'Berita' );
 expect_test( 'publish' === sakral_media_core_require_article_image_metadata( $data, array( 'ID' => 5 ) )['post_status'], 'penyimpanan REST tidak diturunkan ke draf' );
 expect_test( null === sakral_media_core_rest_media_context(), 'konteks sudah dibersihkan' );
 $new_post = (object) array( 'post_status' => 'future', 'post_content' => 'Berita' );
-$new_request = new Test_Request( array( 'featured_media' => 10, 'meta' => array( '_bungotoday_photo_source' => 'Foto Redaksi' ) ) );
+$new_request = new Test_Request( array( 'featured_media' => 10, 'meta' => array( '_sakral_media_photo_source' => 'Foto Redaksi' ) ) );
 expect_test( $new_post === sakral_media_core_validate_rest_article_media( $new_post, $new_request ), 'artikel REST baru menerima sumber dan gambar' );
 $future = array_merge( $data, array( 'post_status' => 'future' ) );
 expect_test( 'future' === sakral_media_core_require_article_image_metadata( $future, array() )['post_status'], 'jadwal REST menerima gambar baru' );
@@ -68,7 +70,7 @@ unset( $meta[10]['_wp_attachment_image_alt'] );
 $alt = sakral_media_core_validate_rest_article_media( $post, $request );
 expect_test( is_wp_error( $alt ) && str_contains( $alt->message, 'alternatif' ), 'teks alternatif tetap wajib' );
 $meta[10]['_wp_attachment_image_alt'] = 'Jalan';
-$meta[5]['_bungotoday_photo_source'] = 'Sumber tersimpan';
+$meta[5]['_sakral_media_photo_source'] = 'Sumber tersimpan';
 expect_test( $post === sakral_media_core_validate_rest_article_media( $post, new Test_Request( array( 'id' => 5 ) ) ), 'sumber tersimpan diterima' );
 sakral_media_core_rest_media_context( null, true );
 $meta[5] = array();

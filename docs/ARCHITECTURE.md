@@ -43,14 +43,14 @@ sakral-media/
 └── wp-content/
     ├── themes/
     │   ├── generatepress/     (tema induk, tidak diubah)
-    │   └── sakral/            (child theme: tampilan)
+    │   └── sakral-media/      (child theme: tampilan)
     └── plugins/
-        └── sakral-core/       (logika kustom)
+        └── sakral-media-core/ (logika kustom)
 ```
 
 **Pembagian tanggung jawab**
-- **Child theme `sakral`:** template, CSS variables dari DESIGN.md, komponen tampilan.
-- **Plugin `sakral-core`:** role dan izin, field kustom (sumber foto, catatan ralat), penanda headline, pembatasan akses. Logika tidak diletakkan di tema agar tetap aman saat ganti tema.
+- **Child theme `sakral-media`:** template, CSS, dan komponen tampilan publik.
+- **Plugin `sakral-media-core`:** role dan izin, field kustom (sumber foto, catatan ralat), penanda headline, serta migrasi metadata. Logika tidak diletakkan di tema agar tetap aman saat ganti tema.
 - File inti WordPress, tema induk, dan plugin pihak ketiga tidak diubah.
 
 ## 4. Model Data
