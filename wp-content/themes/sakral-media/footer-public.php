@@ -38,7 +38,17 @@ function sakral_media_social_links() {
 function sakral_media_public_footer() {
 	$links   = sakral_media_social_links();
 	$names   = array( 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'tiktok' => 'TikTok', 'whatsapp' => 'WhatsApp' );
-	$contact = apply_filters( 'sakral_media_footer_contact', array( 'email' => '', 'address' => 'Muara Bungo, Jambi' ) );
+	$contact = apply_filters( 'sakral_media_footer_contact', array( 'email' => '', 'whatsapp' => '6289669146508', 'address' => 'Muara Bungo, Jambi' ) );
+	$about   = get_page_by_path( 'tentang-kami' );
+	$info_location = has_nav_menu( 'footer-info' ) ? 'footer-info' : ( has_nav_menu( 'footer' ) ? 'footer' : '' );
+	$locations = get_nav_menu_locations();
+	$info_items = $info_location && ! empty( $locations[ $info_location ] ) ? wp_get_nav_menu_items( $locations[ $info_location ] ) : array();
+	$about_in_menu = false;
+	foreach ( $info_items ? $info_items : array() as $item ) {
+		if ( $about && ( ( 'post_type' === $item->type && (int) $item->object_id === (int) $about->ID ) || untrailingslashit( $item->url ) === untrailingslashit( get_permalink( $about ) ) ) ) {
+			$about_in_menu = true;
+		}
+	}
 	?>
 	<div class="sm-footer">
 		<div class="sm-footer-main">
@@ -75,11 +85,14 @@ function sakral_media_public_footer() {
 			</nav>
 			<nav aria-label="<?php esc_attr_e( 'Informasi', 'sakral-media' ); ?>">
 				<h2><?php esc_html_e( 'Informasi', 'sakral-media' ); ?></h2>
-				<?php if ( has_nav_menu( 'footer-info' ) || has_nav_menu( 'footer' ) ) : ?>
-					<?php wp_nav_menu( array( 'theme_location' => has_nav_menu( 'footer-info' ) ? 'footer-info' : 'footer', 'container' => false, 'menu_class' => 'sm-footer-links', 'depth' => 1, 'fallback_cb' => false ) ); ?>
+				<?php if ( $info_location ) : ?>
+					<?php wp_nav_menu( array( 'theme_location' => $info_location, 'container' => false, 'menu_class' => 'sm-footer-links', 'depth' => 1, 'fallback_cb' => false ) ); ?>
+					<?php if ( $about && 'publish' === $about->post_status && ! $about_in_menu ) : ?>
+						<ul class="sm-footer-links"><li><a href="<?php echo esc_url( get_permalink( $about ) ); ?>"><?php esc_html_e( 'Tentang Kami', 'sakral-media' ); ?></a></li></ul>
+					<?php endif; ?>
 				<?php else : ?>
 					<ul class="sm-footer-links">
-						<?php foreach ( array( 'tentang' => 'Tentang', 'redaksi' => 'Redaksi', 'kontak' => 'Kontak', 'pedoman-media-siber' => 'Pedoman Media Siber' ) as $slug => $label ) : ?>
+						<?php foreach ( array( 'tentang-kami' => 'Tentang Kami', 'redaksi' => 'Redaksi', 'kontak' => 'Kontak', 'pedoman-media-siber' => 'Pedoman Media Siber' ) as $slug => $label ) : ?>
 							<?php $page = get_page_by_path( $slug ); ?>
 							<?php if ( $page && 'publish' === $page->post_status && ( ! function_exists( 'sakral_media_core_is_legacy_panel' ) || ! sakral_media_core_is_legacy_panel( $page->ID ) ) ) : ?>
 								<li><a href="<?php echo esc_url( get_permalink( $page ) ); ?>"><?php echo esc_html( $label ); ?></a></li>
@@ -94,7 +107,10 @@ function sakral_media_public_footer() {
 					<?php if ( ! empty( $contact['email'] ) && is_email( $contact['email'] ) ) : ?>
 						<li><b>Email</b><a href="<?php echo esc_url( 'mailto:' . sanitize_email( $contact['email'] ) ); ?>"><?php echo esc_html( $contact['email'] ); ?></a></li>
 					<?php endif; ?>
-					<?php if ( ! empty( $links['whatsapp'] ) ) : ?>
+					<?php $whatsapp = preg_replace( '/\D+/', '', $contact['whatsapp'] ?? '' ); ?>
+					<?php if ( $whatsapp ) : ?>
+						<li><b>WhatsApp</b><a href="<?php echo esc_url( 'https://wa.me/' . $whatsapp ); ?>"><?php echo esc_html( preg_replace( '/^62(\d{3})(\d{4})(\d{4})$/', '+62 $1-$2-$3', '+' === substr( $whatsapp, 0, 1 ) ? substr( $whatsapp, 1 ) : $whatsapp ) ?: '+' . $whatsapp ); ?></a></li>
+					<?php elseif ( ! empty( $links['whatsapp'] ) ) : ?>
 						<li><b>WhatsApp</b><a href="<?php echo esc_url( $links['whatsapp'] ); ?>"><?php esc_html_e( 'Hubungi via WhatsApp', 'sakral-media' ); ?></a></li>
 					<?php endif; ?>
 					<?php if ( ! empty( $contact['address'] ) ) : ?>
