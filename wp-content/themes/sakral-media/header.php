@@ -24,7 +24,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</div>
 </header>
 <nav class="sm-public-nav" aria-label="<?php esc_attr_e( 'Kanal berita', 'sakral-media' ); ?>">
-	<div class="sm-public-nav-inner">
+	<button class="sm-menu-toggle" type="button" aria-expanded="false" aria-controls="sm-public-menu" hidden>
+		<span class="sm-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+		<?php esc_html_e( 'Menu', 'sakral-media' ); ?>
+	</button>
+	<div class="sm-public-nav-inner" id="sm-public-menu">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" <?php if ( is_front_page() || is_home() ) { echo 'aria-current="page"'; } ?>><?php esc_html_e( 'Beranda', 'sakral-media' ); ?></a>
 		<?php
 		$channels = array( 'daerah' => 'Daerah', 'pemerintahan' => 'Pemerintahan', 'hukum' => 'Hukum', 'ekonomi' => 'Ekonomi', 'pendidikan' => 'Pendidikan', 'olahraga' => 'Olahraga', 'budaya' => 'Budaya' );

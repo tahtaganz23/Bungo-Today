@@ -40,6 +40,8 @@ function sakral_media_get_meta( $post_id, $key ) {
 function sakral_media_enqueue_public_style() {
 	$file = get_stylesheet_directory() . '/assets/public.css';
 	wp_enqueue_style( 'sakral-media-public', get_stylesheet_directory_uri() . '/assets/public.css', array(), (string) filemtime( $file ) );
+	$script = get_stylesheet_directory() . '/assets/public-nav.js';
+	wp_enqueue_script( 'sakral-media-public-nav', get_stylesheet_directory_uri() . '/assets/public-nav.js', array(), (string) filemtime( $script ), true );
 }
 add_action( 'wp_enqueue_scripts', 'sakral_media_enqueue_public_style', 100 );
 
