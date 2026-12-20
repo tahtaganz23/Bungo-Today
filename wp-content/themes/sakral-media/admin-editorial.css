@@ -30,6 +30,7 @@ body.wp-admin {
 	box-shadow: inset 4px 0 var(--sm-admin-red);
 }
 #adminmenu .wp-submenu li.current a { color: #fff; }
+#adminmenu .wp-submenu { background: #282828; }
 #wpadminbar { background: var(--sm-admin-ink); }
 .wrap > h1, .wrap > h2, .wrap .wp-heading-inline {
 	color: var(--sm-admin-ink);
@@ -65,6 +66,19 @@ body.wp-admin {
 }
 .wp-list-table.striped > tbody > :nth-child(odd) { background: #f7f7f7; }
 .postbox .hndle { font-weight: 700; }
+.wp-list-table th { letter-spacing: .025em; }
+.wp-list-table td { vertical-align: middle; }
+#wpbody-content > .wrap > h1:not(.wp-heading-inline) {
+	padding-bottom: 12px;
+	border-bottom: 3px solid var(--sm-admin-ink);
+}
+.tablenav .tablenav-pages .current { color: var(--sm-admin-ink); font-weight: 700; }
+@media (min-width: 783px) {
+	body:not(.block-editor-page) #wpbody-content > .wrap { margin: 24px 32px; }
+	#adminmenu a.menu-top { min-height: 44px; line-height: 44px; }
+	#adminmenu div.wp-menu-image { height: 44px; }
+	#adminmenu div.wp-menu-image::before { line-height: 44px; }
+}
 #wpbody-content a:focus-visible, #wpbody-content button:focus-visible,
 #wpbody-content input:focus-visible, #wpbody-content select:focus-visible,
 #wpbody-content textarea:focus-visible, #adminmenu a:focus-visible {
