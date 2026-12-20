@@ -161,13 +161,13 @@ get_header();
 								href="<?php echo esc_url( 'https://wa.me/?text=' . rawurlencode( $share_text ) ); ?>"
 								target="_blank"
 								rel="noopener noreferrer"
-							><?php esc_html_e( 'WhatsApp', 'sakral-media' ); ?></a>
+							><?php sakral_media_social_icon( 'whatsapp' ); ?> <?php esc_html_e( 'WhatsApp', 'sakral-media' ); ?></a>
 							<a
 								class="bt-share-button"
 								href="<?php echo esc_url( 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $permalink ) ); ?>"
 								target="_blank"
 								rel="noopener noreferrer"
-							><?php esc_html_e( 'Facebook', 'sakral-media' ); ?></a>
+							><?php sakral_media_social_icon( 'facebook' ); ?> <?php esc_html_e( 'Facebook', 'sakral-media' ); ?></a>
 							<a
 								class="bt-share-button"
 								href="<?php echo esc_url( 'https://twitter.com/intent/tweet?text=' . rawurlencode( $title ) . '&url=' . rawurlencode( $permalink ) ); ?>"

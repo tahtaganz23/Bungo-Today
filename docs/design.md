@@ -37,6 +37,8 @@ Beranda menampilkan headline, daftar Terpopuler, ruang iklan, dan grid Berita te
 
 Pengelolaan berita dan pengguna tetap melalui dashboard bawaan WordPress. Desain publik tidak diterapkan pada panel admin atau redaksi.
 
+Footer menampilkan kategori, informasi, kontak, serta ikon SVG Facebook, Instagram, YouTube, TikTok, dan WhatsApp. Ikon X tidak ditampilkan. Untuk mengaktifkan tautan sosial, buat menu WordPress berisi tautan akun asli dan tempatkan pada lokasi Media sosial. Menu footer lain dapat diatur melalui lokasi Footer: Kategori, Footer: Informasi, dan Footer: Baris bawah. Email dan alamat kontak dapat disesuaikan melalui filter `sakral_media_footer_contact`.
+
 ## Overview
 
 Swiss graphic design landing page. Ideal for landing pages, saas. AI-ready template. Swiss Graphic Design didn't emerge from tech startups or UI kits. It came from Basel and Zürich in the 1950s — from letterpress workshops, lithographic posters, and a near-obsessive belief that typography could carry meaning without decoration. Armin Hofmann taught his students to strip away. Emil Ruder wrote the book — literally — on typographic rhythm, proving that whitespace wasn't emptiness but structure. Their posters weren't minimal for aesthetic reasons. They were minimal because every element had to earn its place.

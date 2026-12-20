@@ -11,13 +11,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once get_stylesheet_directory() . '/social-icons.php';
+
 /**
  * Mendaftarkan lokasi menu tambahan dan dukungan tema anak.
  */
 function sakral_media_theme_setup() {
 	register_nav_menus(
 		array(
-			'footer' => __( 'Menu Footer', 'sakral-media' ),
+			'footer'          => __( 'Menu Footer', 'sakral-media' ),
+			'footer-kategori' => __( 'Footer: Kategori', 'sakral-media' ),
+			'footer-info'     => __( 'Footer: Informasi', 'sakral-media' ),
+			'footer-legal'    => __( 'Footer: Baris bawah', 'sakral-media' ),
+			'media-sosial'    => __( 'Media sosial', 'sakral-media' ),
 		)
 	);
 }
@@ -45,29 +51,7 @@ function sakral_media_setup_public_footer() {
 }
 add_action( 'after_setup_theme', 'sakral_media_setup_public_footer', 20 );
 
-/** Tampilkan tautan informasi yang tersedia di situs. */
-function sakral_media_public_footer() {
-	$links = array();
-	foreach ( array( 'tentang' => 'Tentang', 'redaksi' => 'Redaksi', 'kontak' => 'Kontak', 'pedoman-media-siber' => 'Pedoman Media Siber' ) as $slug => $label ) {
-		$page = get_page_by_path( $slug );
-		if ( $page && 'publish' === $page->post_status ) {
-			$links[ $label ] = get_permalink( $page );
-		}
-	}
-	$privacy = get_privacy_policy_url();
-	if ( $privacy ) {
-		$links['Kebijakan Privasi'] = $privacy;
-	}
-	?>
-	<div class="sm-public-footer">
-		<strong>Sakral Media</strong>
-		<?php foreach ( $links as $label => $url ) : ?>
-			<span aria-hidden="true"> · </span><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a>
-		<?php endforeach; ?>
-	</div>
-	<?php
-}
-add_action( 'generate_footer', 'sakral_media_public_footer', 10 );
+require_once get_stylesheet_directory() . '/footer-public.php';
 
 /**
  * Mengatur default tata letak dan palet global GeneratePress untuk Sakral Media.

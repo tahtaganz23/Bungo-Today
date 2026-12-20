@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <body <?php body_class(); ?> <?php generate_do_microdata( 'body' ); ?>>
 <?php wp_body_open(); ?>
 <a class="screen-reader-text" href="#main"><?php esc_html_e( 'Lewati ke konten', 'sakral-media' ); ?></a>
-<header class="sm-public-header">
+<header id="top" class="sm-public-header">
 	<div class="sm-public-header-inner">
 		<a class="sm-public-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">Sakral<span> Media</span></a>
 		<span class="sm-public-date"><?php echo esc_html( wp_date( 'l, j F Y' ) . ' · Muara Bungo, Jambi' ); ?></span>
