@@ -12,6 +12,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Memuat gaya editorial untuk antarmuka admin WordPress.
+ */
+function sakral_media_admin_styles() {
+	$stylesheet = get_stylesheet_directory() . '/admin-editorial.css';
+	wp_enqueue_style(
+		'sakral-media-admin-editorial',
+		get_stylesheet_directory_uri() . '/admin-editorial.css',
+		array(),
+		(string) filemtime( $stylesheet )
+	);
+}
+add_action( 'admin_enqueue_scripts', 'sakral_media_admin_styles' );
+
+/**
  * Mendaftarkan lokasi menu tambahan dan dukungan tema anak.
  */
 function sakral_media_theme_setup() {
@@ -41,27 +55,27 @@ function sakral_media_option_defaults( $defaults ) {
 		array(
 			'name'  => __( 'Contrast', 'sakral-media' ),
 			'slug'  => 'contrast',
-			'color' => '#111827',
+			'color' => '#1a1a1a',
 		),
 		array(
 			'name'  => __( 'Contrast 2', 'sakral-media' ),
 			'slug'  => 'contrast-2',
-			'color' => '#4b5563',
+			'color' => '#535e5d',
 		),
 		array(
 			'name'  => __( 'Contrast 3', 'sakral-media' ),
 			'slug'  => 'contrast-3',
-			'color' => '#9ca3af',
+			'color' => '#a9b2b1',
 		),
 		array(
 			'name'  => __( 'Base', 'sakral-media' ),
 			'slug'  => 'base',
-			'color' => '#e5e7eb',
+			'color' => '#cbd1d0',
 		),
 		array(
 			'name'  => __( 'Base 2', 'sakral-media' ),
 			'slug'  => 'base-2',
-			'color' => '#f8fafc',
+			'color' => '#f2f2f2',
 		),
 		array(
 			'name'  => __( 'Base 3', 'sakral-media' ),
@@ -71,7 +85,7 @@ function sakral_media_option_defaults( $defaults ) {
 		array(
 			'name'  => __( 'Accent', 'sakral-media' ),
 			'slug'  => 'accent',
-			'color' => '#b91c1c',
+			'color' => '#d82c2c',
 		),
 	);
 
@@ -86,21 +100,21 @@ add_filter( 'generate_option_defaults', 'sakral_media_option_defaults' );
  * @return array
  */
 function sakral_media_color_defaults( $defaults ) {
-	$defaults['header_background_color']             = '#ffffff';
-	$defaults['site_title_color']                    = '#111827';
-	$defaults['site_tagline_color']                  = '#4b5563';
-	$defaults['navigation_background_color']         = '#b91c1c';
-	$defaults['navigation_text_color']               = '#ffffff';
-	$defaults['navigation_background_hover_color']   = '#991b1b';
-	$defaults['navigation_text_hover_color']         = '#ffffff';
-	$defaults['navigation_background_current_color'] = '#991b1b';
-	$defaults['navigation_text_current_color']       = '#ffffff';
+	$defaults['header_background_color']             = '#1a1a1a';
+	$defaults['site_title_color']                    = '#ffffff';
+	$defaults['site_tagline_color']                  = '#d0d7d6';
+	$defaults['navigation_background_color']         = '#ffffff';
+	$defaults['navigation_text_color']               = '#1a1a1a';
+	$defaults['navigation_background_hover_color']   = '#f2f2f2';
+	$defaults['navigation_text_hover_color']         = '#0033a0';
+	$defaults['navigation_background_current_color'] = '#f2f2f2';
+	$defaults['navigation_text_current_color']       = '#0033a0';
 	$defaults['subnavigation_background_color']      = '#ffffff';
 	$defaults['subnavigation_text_color']            = '#111827';
 	$defaults['subnavigation_background_hover_color'] = '#fef2f2';
 	$defaults['subnavigation_text_hover_color']      = '#b91c1c';
-	$defaults['footer_background_color']             = '#0f172a';
-	$defaults['footer_text_color']                   = '#cbd5e1';
+	$defaults['footer_background_color']             = '#1a1a1a';
+	$defaults['footer_text_color']                   = '#d0d7d6';
 	$defaults['footer_link_color']                   = '#ffffff';
 	$defaults['footer_link_hover_color']             = '#fca5a5';
 	$defaults['form_button_background_color']        = '#b91c1c';
@@ -320,7 +334,7 @@ function sakral_media_render_post_thumb( $post_id, $size = 'medium_large' ) {
 	}
 	?>
 	<span class="bt-thumb-placeholder" aria-hidden="true">
-		<span>BT</span>
+		<span>SM</span>
 	</span>
 	<?php
 }
