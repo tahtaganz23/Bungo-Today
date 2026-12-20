@@ -79,10 +79,7 @@ add_filter( 'wp_editor_set_quality', 'sakral_media_core_image_output_quality', 1
  */
 function sakral_media_core_get_used_image_ids( $post_id, $content, $extra_image_ids = array(), $thumbnail_override = null ) {
 	$image_ids = array();
-	$thumbnail = null === $thumbnail_override ? get_post_thumbnail_id( $post_id ) : absint( $thumbnail_override );
-	if ( null === $thumbnail_override && isset( $_POST['_thumbnail_id'] ) ) {
-		$thumbnail = absint( wp_unslash( $_POST['_thumbnail_id'] ) );
-	}
+	$thumbnail = null === $thumbnail_override ? ( $post_id ? get_post_thumbnail_id( $post_id ) : 0 ) : absint( $thumbnail_override );
 	if ( $thumbnail ) {
 		$image_ids[] = (int) $thumbnail;
 	}
@@ -157,10 +154,18 @@ function sakral_media_core_require_article_image_metadata( $data, $postarr ) {
 	}
 
 	$post_id = isset( $postarr['ID'] ) ? absint( $postarr['ID'] ) : 0;
-	$source  = isset( $_POST['sakral_media_photo_source'] )
-		? sanitize_text_field( wp_unslash( $_POST['sakral_media_photo_source'] ) )
-		: null;
-	$error   = sakral_media_core_get_media_validation_error( $post_id, $data['post_content'], $source );
+	$source = null;
+	if ( isset( $_POST['sakral_media_photo_source'], $_POST['sakral_media_photo_source_nonce'] )
+		&& current_user_can( 'edit_post', $post_id )
+		&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['sakral_media_photo_source_nonce'] ) ), 'sakral_media_photo_source_save' ) ) {
+		$source = sanitize_text_field( wp_unslash( $_POST['sakral_media_photo_source'] ) );
+	}
+	$thumbnail = null;
+	if ( isset( $_POST['_thumbnail_id'], $_POST['_wpnonce'] ) && current_user_can( 'edit_post', $post_id )
+		&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'update-post_' . $post_id ) ) {
+		$thumbnail = absint( wp_unslash( $_POST['_thumbnail_id'] ) );
+	}
+	$error = sakral_media_core_get_media_validation_error( $post_id, $data['post_content'], $source, array(), $thumbnail );
 	if ( '' !== $error ) {
 		$data['post_status'] = 'draft';
 		set_transient( 'sakral_media_core_media_error_' . get_current_user_id(), $error, MINUTE_IN_SECONDS );
@@ -177,23 +182,18 @@ add_filter( 'wp_insert_post_data', 'sakral_media_core_require_article_image_meta
  * @return WP_Post|WP_Error|null
  */
 function sakral_media_core_validate_rest_article_media( $prepared_post, $request ) {
-	if ( is_wp_error( $prepared_post ) || ! $prepared_post instanceof WP_Post || ! in_array( $prepared_post->post_status, array( 'publish', 'future' ), true ) ) {
+	if ( is_wp_error( $prepared_post ) || ! is_object( $prepared_post ) || ! isset( $prepared_post->post_status ) || ! in_array( $prepared_post->post_status, array( 'publish', 'future' ), true ) ) {
 		return $prepared_post;
 	}
 
 	$featured_media_param = $request->get_param( 'featured_media' );
 	$featured_media       = null === $featured_media_param ? null : absint( $featured_media_param );
-	$source_override      = null;
-	$meta                 = $request->get_param( 'meta' );
-	if ( is_array( $meta ) && isset( $meta['_bungotoday_photo_source'] ) ) {
-		$source_override = sanitize_text_field( $meta['_bungotoday_photo_source'] );
-	} elseif ( null !== $request->get_param( 'sakral_media_photo_source' ) ) {
-		$source_override = sanitize_text_field( $request->get_param( 'sakral_media_photo_source' ) );
-	}
+	// Only persisted photo credits are trusted in REST requests.
+	$post_id = isset( $prepared_post->ID ) ? absint( $prepared_post->ID ) : absint( $request->get_param( 'id' ) );
 	$error = sakral_media_core_get_media_validation_error(
-		$prepared_post->ID,
-		$prepared_post->post_content,
-		$source_override,
+		$post_id,
+		isset( $prepared_post->post_content ) ? $prepared_post->post_content : ( $post_id ? get_post_field( 'post_content', $post_id ) : '' ),
+		null,
 		array(),
 		$featured_media
 	);
