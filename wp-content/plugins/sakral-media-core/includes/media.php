@@ -70,6 +70,59 @@ function sakral_media_core_image_output_quality( $quality, $mime_type ) {
 }
 add_filter( 'wp_editor_set_quality', 'sakral_media_core_image_output_quality', 10, 2 );
 
+/** Daftarkan sumber foto agar editor blok dapat menyimpannya melalui REST. */
+function sakral_media_core_register_photo_source_meta() {
+	register_post_meta(
+		'post',
+		'_sakral_media_photo_source',
+		array(
+			'type'              => 'string',
+			'single'            => true,
+			'default'           => '',
+			'show_in_rest'      => array( 'schema' => array( 'type' => 'string', 'maxLength' => 255 ) ),
+			'sanitize_callback' => 'sanitize_text_field',
+			'auth_callback'     => static function ( $allowed, $meta_key, $post_id ) {
+				return current_user_can( 'edit_post', $post_id );
+			},
+		)
+	);
+}
+add_action( 'init', 'sakral_media_core_register_photo_source_meta' );
+
+/** Muat sinkronisasi hanya pada editor blok artikel. */
+function sakral_media_core_enqueue_photo_source_editor() {
+	$screen = get_current_screen();
+	if ( ! $screen || 'post' !== $screen->post_type || ! $screen->is_block_editor() || ! current_user_can( 'edit_posts' ) ) {
+		return;
+	}
+
+	$file = dirname( __DIR__ ) . '/assets/editor-photo-source.js';
+	wp_enqueue_script(
+		'sakral-media-photo-source',
+		plugins_url( 'assets/editor-photo-source.js', dirname( __DIR__ ) . '/sakralmedia.php' ),
+		array( 'wp-data', 'wp-dom-ready', 'wp-edit-post' ),
+		(string) filemtime( $file ),
+		true
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'sakral_media_core_enqueue_photo_source_editor' );
+
+/** Simpan hasil validasi REST selama penyimpanan artikel pada permintaan ini. */
+function sakral_media_core_rest_media_context( $context = null, $reset = false ) {
+	static $stored = null;
+	if ( $reset || null !== $context ) {
+		$stored = $context;
+	}
+	return $stored;
+}
+
+/** Bersihkan konteks setelah setiap permintaan REST, termasuk permintaan batch. */
+function sakral_media_core_clear_rest_media_context( $response ) {
+	sakral_media_core_rest_media_context( null, true );
+	return $response;
+}
+add_filter( 'rest_request_after_callbacks', 'sakral_media_core_clear_rest_media_context' );
+
 /**
  * Mengumpulkan ID lampiran gambar yang digunakan di gambar unggulan dan isi artikel.
  *
@@ -126,7 +179,7 @@ function sakral_media_core_get_media_validation_error( $post_id, $content, $sour
 		return '';
 	}
 
-	$photo_source = null === $source_override ? get_post_meta( $post_id, '_bungotoday_photo_source', true ) : $source_override;
+	$photo_source = null === $source_override ? sakral_media_core_get_meta( $post_id, '_sakral_media_photo_source' ) : $source_override;
 	if ( '' === trim( (string) $photo_source ) ) {
 		return __( 'Isi sumber foto artikel sebelum menerbitkannya.', 'sakral-media-core' );
 	}
@@ -165,6 +218,16 @@ function sakral_media_core_require_article_image_metadata( $data, $postarr ) {
 		&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'update-post_' . $post_id ) ) {
 		$thumbnail = absint( wp_unslash( $_POST['_thumbnail_id'] ) );
 	}
+	// REST menyimpan meta setelah wp_insert_post_data. Gunakan nilai yang sudah
+	// diperiksa oleh validator REST untuk artikel yang sama.
+	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+		$context = sakral_media_core_rest_media_context();
+		if ( $context && $context['post_id'] === $post_id ) {
+			$source    = $context['source'];
+			$thumbnail = $context['thumbnail'];
+			sakral_media_core_rest_media_context( null, true );
+		}
+	}
 	$error = sakral_media_core_get_media_validation_error( $post_id, $data['post_content'], $source, array(), $thumbnail );
 	if ( '' !== $error ) {
 		$data['post_status'] = 'draft';
@@ -182,24 +245,40 @@ add_filter( 'wp_insert_post_data', 'sakral_media_core_require_article_image_meta
  * @return WP_Post|WP_Error|null
  */
 function sakral_media_core_validate_rest_article_media( $prepared_post, $request ) {
+	sakral_media_core_rest_media_context( null, true );
 	if ( is_wp_error( $prepared_post ) || ! is_object( $prepared_post ) || ! isset( $prepared_post->post_status ) || ! in_array( $prepared_post->post_status, array( 'publish', 'future' ), true ) ) {
 		return $prepared_post;
 	}
 
 	$featured_media_param = $request->get_param( 'featured_media' );
 	$featured_media       = null === $featured_media_param ? null : absint( $featured_media_param );
-	// Only persisted photo credits are trusted in REST requests.
 	$post_id = isset( $prepared_post->ID ) ? absint( $prepared_post->ID ) : absint( $request->get_param( 'id' ) );
+	$meta    = $request->get_param( 'meta' );
+	$source  = null;
+	if ( is_array( $meta ) && array_key_exists( '_sakral_media_photo_source', $meta ) ) {
+		$can_edit = $post_id ? current_user_can( 'edit_post_meta', $post_id, '_sakral_media_photo_source' ) : current_user_can( 'edit_posts' );
+		if ( ! $can_edit || ! is_string( $meta['_sakral_media_photo_source'] ) ) {
+			return new WP_Error( 'sakral_media_invalid_photo_source', __( 'Sumber foto tidak dapat disimpan.', 'sakral-media-core' ), array( 'status' => 403 ) );
+		}
+		$source = sanitize_text_field( $meta['_sakral_media_photo_source'] );
+	}
 	$error = sakral_media_core_get_media_validation_error(
 		$post_id,
 		isset( $prepared_post->post_content ) ? $prepared_post->post_content : ( $post_id ? get_post_field( 'post_content', $post_id ) : '' ),
-		null,
+		$source,
 		array(),
 		$featured_media
 	);
 	if ( '' !== $error ) {
 		return new WP_Error( 'sakral_media_incomplete_article_media', $error, array( 'status' => 400 ) );
 	}
+	sakral_media_core_rest_media_context(
+		array(
+			'post_id'   => $post_id,
+			'source'    => $source,
+			'thumbnail' => $featured_media,
+		)
+	);
 	return $prepared_post;
 }
 add_filter( 'rest_pre_insert_post', 'sakral_media_core_validate_rest_article_media', 10, 2 );

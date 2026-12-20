@@ -25,8 +25,8 @@ get_header();
 				$post          = get_post( $post_id );
 				$categories    = get_the_category( $post_id );
 				$author        = get_the_author_meta( 'display_name', $post->post_author );
-				$photo_source  = get_post_meta( $post_id, '_bungotoday_photo_source', true );
-				$correction    = get_post_meta( $post_id, '_bungotoday_correction', true );
+				$photo_source  = sakral_media_get_meta( $post_id, '_sakral_media_photo_source' );
+				$correction    = sakral_media_get_meta( $post_id, '_sakral_media_correction' );
 				$thumbnail_id  = get_post_thumbnail_id( $post_id );
 				$image_caption = $thumbnail_id ? wp_get_attachment_caption( $thumbnail_id ) : '';
 				$permalink     = get_permalink( $post );
@@ -138,6 +138,20 @@ get_header();
 					<div class="bt-article-content">
 						<?php the_content(); ?>
 					</div>
+
+					<?php
+					$tags = get_the_tags( $post_id );
+					if ( $tags && ! is_wp_error( $tags ) ) :
+						?>
+						<nav class="bt-article-tags" aria-label="<?php esc_attr_e( 'Topik berita', 'sakral-media' ); ?>">
+							<?php foreach ( $tags as $tag ) : ?>
+								<?php $tag_link = get_tag_link( $tag->term_id ); ?>
+								<?php if ( ! is_wp_error( $tag_link ) ) : ?>
+									<a href="<?php echo esc_url( $tag_link ); ?>"><?php echo esc_html( $tag->name ); ?></a>
+								<?php endif; ?>
+							<?php endforeach; ?>
+						</nav>
+					<?php endif; ?>
 
 					<section class="bt-share" aria-labelledby="bt-share-heading">
 						<h2 id="bt-share-heading"><?php esc_html_e( 'Bagikan berita ini', 'sakral-media' ); ?></h2>

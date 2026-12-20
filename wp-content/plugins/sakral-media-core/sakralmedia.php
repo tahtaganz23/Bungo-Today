@@ -36,7 +36,7 @@ function sakral_media_core_configure_roles() {
 		}
 	}
 
-	update_option( 'bungotoday_core_roles_version', SAKRAL_MEDIA_CORE_VERSION );
+	update_option( 'sakral_media_core_roles_version', SAKRAL_MEDIA_CORE_VERSION );
 }
 register_activation_hook( __FILE__, 'sakral_media_core_configure_roles' );
 
@@ -44,14 +44,16 @@ register_activation_hook( __FILE__, 'sakral_media_core_configure_roles' );
  * Memastikan konfigurasi role sudah diterapkan saat plugin aktif.
  */
 function sakral_media_core_maybe_configure_roles() {
-	if ( get_option( 'bungotoday_core_roles_version' ) !== SAKRAL_MEDIA_CORE_VERSION ) {
+	if ( get_option( 'sakral_media_core_roles_version' ) !== SAKRAL_MEDIA_CORE_VERSION ) {
 		sakral_media_core_configure_roles();
 	}
 }
 add_action( 'init', 'sakral_media_core_maybe_configure_roles' );
 
 require_once plugin_dir_path( __FILE__ ) . 'includes/media.php';
-require_once plugin_dir_path( __FILE__ ) . 'includes/editorial.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/branding-migration.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/login-security.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/legacy-navigation.php';
 
 /**
  * Mendaftarkan meta box pilihan Headline Beranda khusus Editor dan Admin.
@@ -98,7 +100,7 @@ add_action( 'add_meta_boxes', 'sakral_media_core_register_photo_source_metabox' 
  */
 function sakral_media_core_render_photo_source_metabox( $post ) {
 	wp_nonce_field( 'sakral_media_photo_source_save', 'sakral_media_photo_source_nonce' );
-	$photo_source = get_post_meta( $post->ID, '_bungotoday_photo_source', true );
+	$photo_source = sakral_media_core_get_meta( $post->ID, '_sakral_media_photo_source' );
 	?>
 	<label for="sakral_media_photo_source">
 		<?php esc_html_e( 'Cantumkan pemilik atau asal foto.', 'sakral-media-core' ); ?>
@@ -143,11 +145,11 @@ function sakral_media_core_save_photo_source_metabox( $post_id ) {
 		: '';
 
 	if ( '' === $photo_source ) {
-		delete_post_meta( $post_id, '_bungotoday_photo_source' );
+		delete_post_meta( $post_id, '_sakral_media_photo_source' );
 		return;
 	}
 
-	update_post_meta( $post_id, '_bungotoday_photo_source', $photo_source );
+	update_post_meta( $post_id, '_sakral_media_photo_source', $photo_source );
 }
 add_action( 'save_post_post', 'sakral_media_core_save_photo_source_metabox' );
 
@@ -177,7 +179,7 @@ add_action( 'add_meta_boxes', 'sakral_media_core_register_correction_metabox' );
  */
 function sakral_media_core_render_correction_metabox( $post ) {
 	wp_nonce_field( 'sakral_media_correction_save', 'sakral_media_correction_nonce' );
-	$correction = get_post_meta( $post->ID, '_bungotoday_correction', true );
+	$correction = sakral_media_core_get_meta( $post->ID, '_sakral_media_correction' );
 	?>
 	<label for="sakral_media_correction">
 		<?php esc_html_e( 'Catatan ini akan ditampilkan kepada pembaca pada halaman artikel.', 'sakral-media-core' ); ?>
@@ -217,11 +219,11 @@ function sakral_media_core_save_correction_metabox( $post_id ) {
 		? sanitize_textarea_field( wp_unslash( $_POST['sakral_media_correction'] ) )
 		: '';
 	if ( '' === trim( $correction ) ) {
-		delete_post_meta( $post_id, '_bungotoday_correction' );
+		delete_post_meta( $post_id, '_sakral_media_correction' );
 		return;
 	}
 
-	update_post_meta( $post_id, '_bungotoday_correction', $correction );
+	update_post_meta( $post_id, '_sakral_media_correction', $correction );
 }
 add_action( 'save_post_post', 'sakral_media_core_save_correction_metabox' );
 
@@ -232,7 +234,7 @@ add_action( 'save_post_post', 'sakral_media_core_save_correction_metabox' );
  */
 function sakral_media_core_render_headline_metabox( $post ) {
 	wp_nonce_field( 'sakral_media_headline_save', 'sakral_media_headline_nonce' );
-	$is_headline = '1' === get_post_meta( $post->ID, '_bungotoday_is_headline', true );
+	$is_headline = '1' === sakral_media_core_get_meta( $post->ID, '_sakral_media_is_headline' );
 	?>
 	<label for="sakral_media_is_headline">
 		<input
@@ -279,9 +281,9 @@ function sakral_media_core_save_headline_metabox( $post_id ) {
 		: '';
 
 	if ( '1' === $is_headline ) {
-		update_post_meta( $post_id, '_bungotoday_is_headline', '1' );
+		update_post_meta( $post_id, '_sakral_media_is_headline', '1' );
 	} else {
-		delete_post_meta( $post_id, '_bungotoday_is_headline' );
+		delete_post_meta( $post_id, '_sakral_media_is_headline' );
 	}
 }
 add_action( 'save_post_post', 'sakral_media_core_save_headline_metabox' );
@@ -308,7 +310,7 @@ function sakral_media_core_render_headline_column( $column, $post_id ) {
 	if ( 'sakral_media_headline' !== $column ) {
 		return;
 	}
-	if ( '1' === get_post_meta( $post_id, '_bungotoday_is_headline', true ) ) {
+	if ( '1' === sakral_media_core_get_meta( $post_id, '_sakral_media_is_headline' ) ) {
 		echo '<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#fef2f2;color:#b91c1c;font-weight:600;font-size:12px;">' . esc_html__( 'Headline', 'sakral-media-core' ) . '</span>';
 	} else {
 		echo '&mdash;';
@@ -353,8 +355,8 @@ function sakral_media_core_track_post_view() {
 	}
 	set_transient( $transient_key, 1, 30 * MINUTE_IN_SECONDS );
 
-	$views = (int) get_post_meta( $post_id, '_bungotoday_views', true );
-	update_post_meta( $post_id, '_bungotoday_views', $views + 1 );
+	$views = (int) sakral_media_core_get_meta( $post_id, '_sakral_media_views' );
+	update_post_meta( $post_id, '_sakral_media_views', $views + 1 );
 }
 add_action( 'template_redirect', 'sakral_media_core_track_post_view' );
 
@@ -408,11 +410,15 @@ function sakral_media_core_fill_with_latest( $posts, $target_count ) {
  * @return WP_Post[]
  */
 function sakral_media_core_get_headline_posts( $limit = 4 ) {
+	$legacy = sakral_media_core_meta_map();
 	$headlines = sakral_media_core_query_posts(
 		array(
 			'posts_per_page' => $limit,
-			'meta_key'       => '_bungotoday_is_headline',
-			'meta_value'     => '1',
+			'meta_query'     => array(
+				'relation' => 'OR',
+				array( 'key' => '_sakral_media_is_headline', 'value' => '1' ),
+				array( 'key' => $legacy['_sakral_media_is_headline'], 'value' => '1' ),
+			),
 			'orderby'        => 'date',
 			'order'          => 'DESC',
 		)
@@ -459,12 +465,18 @@ function sakral_media_core_get_latest_posts( $limit = 6, $exclude_ids = array() 
  * @return WP_Post[]
  */
 function sakral_media_core_get_popular_posts( $limit = 5 ) {
+	$legacy = sakral_media_core_meta_map();
 	$popular = sakral_media_core_query_posts(
 		array(
 			'posts_per_page' => $limit,
-			'meta_key'       => '_bungotoday_views',
+			'meta_query'     => array(
+				'relation'     => 'OR',
+				'views_new'    => array( 'key' => '_sakral_media_views', 'compare' => 'EXISTS', 'type' => 'NUMERIC' ),
+				'views_legacy' => array( 'key' => $legacy['_sakral_media_views'], 'compare' => 'EXISTS', 'type' => 'NUMERIC' ),
+			),
 			'orderby'        => array(
-				'meta_value_num' => 'DESC',
+				'views_new'      => 'DESC',
+				'views_legacy'   => 'DESC',
 				'date'           => 'DESC',
 			),
 		)
