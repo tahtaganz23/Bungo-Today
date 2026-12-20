@@ -37,6 +37,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 			?>
 			<a href="<?php echo esc_url( $link ); ?>" <?php if ( is_category( $slug ) ) { echo 'aria-current="page"'; } ?>><?php echo esc_html( $label ); ?></a>
 		<?php endforeach; ?>
+		<?php $about_page = get_page_by_path( 'tentang-kami' ); ?>
+		<details class="sm-nav-information <?php echo is_page( 'tentang-kami' ) ? 'is-current' : ''; ?>">
+			<summary><?php esc_html_e( 'Informasi', 'sakral-media' ); ?> <span aria-hidden="true">▾</span></summary>
+			<div class="sm-nav-dropdown">
+				<a href="<?php echo esc_url( $about_page ? get_permalink( $about_page ) : home_url( '/tentang-kami/' ) ); ?>" <?php if ( is_page( 'tentang-kami' ) ) { echo 'aria-current="page"'; } ?>><?php esc_html_e( 'Tentang Kami', 'sakral-media' ); ?></a>
+			</div>
+		</details>
 	</div>
 </nav>
 <div <?php generate_do_attr( 'page' ); ?>>
