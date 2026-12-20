@@ -8,6 +8,7 @@ $headlines = function_exists( 'sakral_media_core_get_headline_posts' ) ? sakral_
 $hero      = $headlines ? $headlines[0] : null;
 $popular   = function_exists( 'sakral_media_core_get_popular_posts' ) ? sakral_media_core_get_popular_posts( 5 ) : array();
 $latest    = function_exists( 'sakral_media_core_get_latest_posts' ) ? sakral_media_core_get_latest_posts( 8, $hero ? array( $hero->ID ) : array() ) : array();
+$blocks    = function_exists( 'sakral_media_core_get_category_blocks' ) ? sakral_media_core_get_category_blocks( 4 ) : array();
 get_header();
 ?>
 <main id="main" class="sm-news-home">
@@ -50,16 +51,30 @@ get_header();
 			<div class="sm-news-grid">
 				<?php foreach ( $latest as $item ) : ?>
 					<?php if ( $hero && $item->ID === $hero->ID ) { continue; } ?>
-					<?php $category = sakral_media_get_primary_category( $item->ID ); ?>
-					<article class="sm-news-card">
-						<a class="sm-news-card-image" href="<?php echo esc_url( get_permalink( $item ) ); ?>" aria-label="<?php echo esc_attr( get_the_title( $item ) ); ?>"><?php sakral_media_render_post_thumb( $item->ID, 'medium_large' ); ?></a>
-						<?php if ( $category ) : ?><a class="sm-news-category" href="<?php echo esc_url( get_category_link( $category->term_id ) ); ?>"><?php echo esc_html( $category->name ); ?></a><?php endif; ?>
-						<h3><a href="<?php echo esc_url( get_permalink( $item ) ); ?>"><?php echo esc_html( get_the_title( $item ) ); ?></a></h3>
-						<time class="sm-news-meta" datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $item ) ); ?>"><?php echo esc_html( get_the_date( 'j F Y', $item ) ); ?></time>
-					</article>
+					<?php get_template_part( 'template-parts/news-card', null, array( 'post' => $item ) ); ?>
 				<?php endforeach; ?>
 			</div>
 		</section>
 	<?php endif; ?>
+
+	<?php foreach ( $blocks as $block ) : ?>
+		<?php
+		if ( empty( $block['posts'] ) ) {
+			continue;
+		}
+		$category_url = get_category_link( $block['category']->term_id );
+		?>
+		<section class="sm-news-latest sm-news-channel">
+			<div class="sm-news-section-heading">
+				<h2><?php echo esc_html( $block['category']->name ); ?></h2>
+				<?php if ( ! is_wp_error( $category_url ) ) : ?>
+					<a href="<?php echo esc_url( $category_url ); ?>"><?php esc_html_e( 'Lihat semua', 'sakral-media' ); ?></a>
+				<?php endif; ?>
+			</div>
+			<div class="sm-news-grid">
+				<?php foreach ( $block['posts'] as $item ) { get_template_part( 'template-parts/news-card', null, array( 'post' => $item ) ); } ?>
+			</div>
+		</section>
+	<?php endforeach; ?>
 </main>
 <?php get_footer(); ?>
