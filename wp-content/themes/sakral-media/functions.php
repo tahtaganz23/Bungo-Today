@@ -12,20 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Memuat gaya editorial untuk antarmuka admin WordPress.
- */
-function sakral_media_admin_styles() {
-	$stylesheet = get_stylesheet_directory() . '/admin-editorial.css';
-	wp_enqueue_style(
-		'sakral-media-admin-editorial',
-		get_stylesheet_directory_uri() . '/admin-editorial.css',
-		array(),
-		(string) filemtime( $stylesheet )
-	);
-}
-add_action( 'admin_enqueue_scripts', 'sakral_media_admin_styles' );
-
-/**
  * Mendaftarkan lokasi menu tambahan dan dukungan tema anak.
  */
 function sakral_media_theme_setup() {

@@ -51,7 +51,8 @@ function sakral_media_core_maybe_configure_roles() {
 add_action( 'init', 'sakral_media_core_maybe_configure_roles' );
 
 require_once plugin_dir_path( __FILE__ ) . 'includes/media.php';
-require_once plugin_dir_path( __FILE__ ) . 'includes/editorial.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/login-security.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/legacy-navigation.php';
 
 /**
  * Mendaftarkan meta box pilihan Headline Beranda khusus Editor dan Admin.
