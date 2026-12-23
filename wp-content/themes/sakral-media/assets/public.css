@@ -204,6 +204,10 @@ body #page .site-content {
 	background: var(--sm-light);
 	border: 1px solid #a9b2b1;
 }
+.sm-ad-widgets { margin-top: 4px; }
+.sm-ad-widget { margin: 0 0 12px; overflow-wrap: anywhere; }
+.sm-ad-widget img { display: block; max-width: 100%; height: auto; }
+.sm-ad-widget-title { font-size: 16px; margin: 0 0 8px; }
 .sm-news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px; }
 .sm-news-card {
 	position: relative;

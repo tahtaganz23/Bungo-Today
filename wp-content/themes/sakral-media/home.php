@@ -26,17 +26,23 @@ get_header();
 					if ( $category ) { echo esc_html( $category->name ) . ' · '; }
 				?><time datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $hero ) ); ?>"><?php echo esc_html( get_the_date( 'j F Y', $hero ) ); ?></time></div>
 			</article>
-			<?php if ( $popular ) : ?>
+			<?php if ( $popular || is_active_sidebar( 'sakral-iklan-beranda' ) ) : ?>
 				<aside class="sm-news-popular">
+					<?php if ( $popular ) : ?>
 					<h2><?php esc_html_e( 'Terpopuler', 'sakral-media' ); ?></h2>
 					<ol>
 						<?php foreach ( $popular as $item ) : ?>
 							<li><a href="<?php echo esc_url( get_permalink( $item ) ); ?>"><?php echo esc_html( get_the_title( $item ) ); ?></a></li>
 						<?php endforeach; ?>
 					</ol>
+					<?php endif; ?>
 					<div class="sm-news-ad">
 						<div><?php esc_html_e( 'Ruang iklan', 'sakral-media' ); ?></div>
-						<div class="sm-news-ad-slot">300 × 250</div>
+						<?php if ( is_active_sidebar( 'sakral-iklan-beranda' ) ) : ?>
+							<div class="sm-ad-widgets"><?php dynamic_sidebar( 'sakral-iklan-beranda' ); ?></div>
+						<?php else : ?>
+							<div class="sm-news-ad-slot">300 × 250</div>
+						<?php endif; ?>
 					</div>
 				</aside>
 			<?php endif; ?>

@@ -29,6 +29,22 @@ function sakral_media_theme_setup() {
 }
 add_action( 'after_setup_theme', 'sakral_media_theme_setup' );
 
+/** Area widget iklan pada beranda. */
+function sakral_media_register_ad_widget() {
+	register_sidebar(
+		array(
+			'name'          => __( 'Iklan Beranda', 'sakral-media' ),
+			'id'            => 'sakral-iklan-beranda',
+			'description'   => __( 'Banner iklan di samping berita Terpopuler pada beranda.', 'sakral-media' ),
+			'before_widget' => '<div class="sm-ad-widget">',
+			'after_widget'  => '</div>',
+			'before_title'  => '<h3 class="sm-ad-widget-title">',
+			'after_title'   => '</h3>',
+		)
+	);
+}
+add_action( 'widgets_init', 'sakral_media_register_ad_widget' );
+
 /** Baca meta artikel, termasuk data lama yang belum dimigrasikan. */
 function sakral_media_get_meta( $post_id, $key ) {
 	return function_exists( 'sakral_media_core_get_meta' )
