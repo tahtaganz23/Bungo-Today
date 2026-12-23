@@ -224,6 +224,16 @@ body #page .site-content {
 .sm-news-card .sm-news-category { position: relative; z-index: 2; color: var(--sm-blue); font-size: 14px; font-weight: 700; }
 .sm-news-card h3 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; }
 .sm-news-card h3 a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.sm-news-card-excerpt {
+	margin: 0;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	color: var(--sm-muted);
+	font-size: 15px;
+	line-height: 1.45;
+}
 .sm-news-card .sm-news-card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .sm-news-card .sm-news-meta { margin-top: auto; }
 .sm-news-card:focus-within { outline: 2px solid var(--sm-blue); outline-offset: 2px; }

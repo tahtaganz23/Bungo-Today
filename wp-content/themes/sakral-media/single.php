@@ -200,19 +200,7 @@ get_header();
 						<?php else : ?>
 							<div class="bt-related-grid">
 								<?php foreach ( $related_posts as $related_post ) : ?>
-									<article class="bt-related-item">
-										<a class="bt-related-thumb" href="<?php echo esc_url( get_permalink( $related_post ) ); ?>" aria-label="<?php echo esc_attr( get_the_title( $related_post ) ); ?>">
-											<?php sakral_media_render_post_thumb( $related_post->ID, 'medium' ); ?>
-										</a>
-										<h3>
-											<a href="<?php echo esc_url( get_permalink( $related_post ) ); ?>">
-												<?php echo esc_html( get_the_title( $related_post ) ); ?>
-											</a>
-										</h3>
-										<time datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $related_post ) ); ?>">
-											<?php echo esc_html( get_the_date( 'j M Y', $related_post ) ); ?>
-										</time>
-									</article>
+									<?php get_template_part( 'template-parts/news-card', null, array( 'post' => $related_post ) ); ?>
 								<?php endforeach; ?>
 							</div>
 						<?php endif; ?>

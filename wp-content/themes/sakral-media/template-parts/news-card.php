@@ -17,6 +17,10 @@ $author   = get_the_author_meta( 'display_name', $item->post_author );
 			<?php endif; ?>
 		<?php endif; ?>
 		<h3><a class="sm-news-card-link" href="<?php echo esc_url( get_permalink( $item ) ); ?>"><?php echo esc_html( get_the_title( $item ) ); ?></a></h3>
+		<?php $excerpt = sakral_media_get_short_excerpt( $item, 22 ); ?>
+		<?php if ( trim( $excerpt ) ) : ?>
+			<p class="sm-news-card-excerpt"><?php echo esc_html( $excerpt ); ?></p>
+		<?php endif; ?>
 		<div class="sm-news-meta">
 			<?php if ( $author ) : ?><span><?php echo esc_html( $author ); ?></span><span aria-hidden="true"> · </span><?php endif; ?>
 			<time datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $item ) ); ?>"><?php echo esc_html( get_the_date( 'j F Y', $item ) ); ?></time>
