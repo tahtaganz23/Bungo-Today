@@ -37,42 +37,9 @@ get_header();
 			</header>
 
 			<?php if ( have_posts() ) : ?>
-				<div class="bt-cards-grid">
-					<?php
-					while ( have_posts() ) :
-						the_post();
-
-						$post_id  = get_the_ID();
-						$item_cat = sakral_media_get_primary_category( $post_id );
-						$author   = get_the_author_meta( 'display_name', get_post_field( 'post_author', $post_id ) );
-						?>
-						<article <?php post_class( 'bt-news-card' ); ?>>
-							<a class="bt-news-media" href="<?php echo esc_url( get_permalink() ); ?>">
-								<?php sakral_media_render_post_thumb( $post_id, 'medium_large' ); ?>
-							</a>
-							<div class="bt-news-body">
-								<?php if ( $item_cat ) : ?>
-									<a class="bt-cat-link" href="<?php echo esc_url( get_category_link( $item_cat->term_id ) ); ?>">
-										<?php echo esc_html( $item_cat->name ); ?>
-									</a>
-								<?php endif; ?>
-								<h2 class="bt-news-title">
-									<a href="<?php echo esc_url( get_permalink() ); ?>">
-										<?php echo esc_html( get_the_title() ); ?>
-									</a>
-								</h2>
-								<p class="bt-news-excerpt">
-									<?php echo wp_kses_post( sakral_media_get_short_excerpt( get_post(), 16 ) ); ?>
-								</p>
-								<div class="bt-meta">
-									<span><?php echo esc_html( $author ); ?></span>
-									<span aria-hidden="true">&middot;</span>
-									<time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>">
-										<?php echo esc_html( get_the_date( 'j M Y' ) ); ?>
-									</time>
-								</div>
-							</div>
-						</article>
+				<div class="sm-news-grid">
+					<?php while ( have_posts() ) : the_post(); ?>
+						<?php get_template_part( 'template-parts/news-card', null, array( 'post' => get_post() ) ); ?>
 					<?php endwhile; ?>
 				</div>
 

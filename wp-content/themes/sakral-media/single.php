@@ -40,10 +40,25 @@ get_header();
 						array(
 							'category__in'   => wp_list_pluck( $categories, 'term_id' ),
 							'exclude'        => array( $post_id ),
-							'numberposts'    => 3,
+							'numberposts'    => 2,
 							'orderby'        => 'date',
 							'order'          => 'DESC',
 							'post_status' => 'publish',
+						)
+					);
+				}
+				if ( count( $related_posts ) < 2 ) {
+					$exclude = array_merge( array( $post_id ), wp_list_pluck( $related_posts, 'ID' ) );
+					$related_posts = array_merge(
+						$related_posts,
+						get_posts(
+							array(
+								'numberposts' => 2 - count( $related_posts ),
+								'exclude'     => $exclude,
+								'post_status' => 'publish',
+								'orderby'     => 'date',
+								'order'       => 'DESC',
+							)
 						)
 					);
 				}
@@ -186,7 +201,7 @@ get_header();
 							<div class="bt-related-grid">
 								<?php foreach ( $related_posts as $related_post ) : ?>
 									<article class="bt-related-item">
-										<a class="bt-related-thumb" href="<?php echo esc_url( get_permalink( $related_post ) ); ?>">
+										<a class="bt-related-thumb" href="<?php echo esc_url( get_permalink( $related_post ) ); ?>" aria-label="<?php echo esc_attr( get_the_title( $related_post ) ); ?>">
 											<?php sakral_media_render_post_thumb( $related_post->ID, 'medium' ); ?>
 										</a>
 										<h3>

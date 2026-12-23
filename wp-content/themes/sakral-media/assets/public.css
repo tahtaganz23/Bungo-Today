@@ -248,8 +248,10 @@ body #page .site-content {
 .bt-share { margin-top: 24px; padding-top: 16px; }
 .bt-share h2 { font-size: 16px; }
 .bt-share-button { border-radius: 8px; min-height: 44px; }
-.bt-related-grid { display: flex; flex-direction: column; gap: 12px; }
-.bt-related-thumb { display: none; }
+.bt-related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.bt-related-thumb { display: block; overflow: hidden; border-radius: 5px; }
+.bt-related-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bt-related-thumb .bt-thumb-placeholder { width: 100%; height: 100%; }
 .bt-related-item h3 { margin: 0; font-size: 18px; font-weight: 700; }
 .bt-related-item time { display: none; }
 .sm-public-footer { padding: 24px; text-align: center; font-size: 15px; }
@@ -312,6 +314,7 @@ body .site-footer { padding: 0; }
 .bt-share-button { gap: 8px; }
 
 @media (max-width: 760px) {
+	.bt-related-grid { grid-template-columns: minmax(0, 1fr); }
 	.sm-public-nav.sm-menu-ready .sm-menu-toggle:not([hidden]) {
 		display: inline-flex;
 		align-items: center;
