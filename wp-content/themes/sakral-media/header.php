@@ -19,7 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<form class="sm-public-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<label class="screen-reader-text" for="sm-public-search"><?php esc_html_e( 'Cari berita', 'sakral-media' ); ?></label>
 			<input id="sm-public-search" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php esc_attr_e( 'Cari berita', 'sakral-media' ); ?>">
-			<button type="submit" aria-label="<?php esc_attr_e( 'Cari berita', 'sakral-media' ); ?>">&#8594;</button>
+			<button type="submit" aria-label="<?php esc_attr_e( 'Cari berita', 'sakral-media' ); ?>">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>
+				</svg>
+			</button>
 		</form>
 	</div>
 </header>
