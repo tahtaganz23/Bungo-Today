@@ -262,6 +262,33 @@ body #page .site-content {
 .sm-news-section-heading h2 { margin: 0; padding-bottom: 8px; border: 0; }
 .sm-news-section-heading a { color: var(--sm-blue); font-size: 15px; }
 .sm-news-empty h1 { font-size: 32px; }
+.sm-team-page { max-width: 1050px; margin: 0 auto; }
+.sm-team-heading { margin-bottom: 26px; padding-bottom: 14px; border-bottom: 3px solid var(--sm-ink); }
+.sm-team-heading h1, .sm-team-profile-content h1 { margin: 0; font-size: clamp(32px, 4vw, 44px); line-height: 1.12; }
+.sm-team-heading > p:last-child { margin: 10px 0 0; color: var(--sm-muted); }
+.sm-team-eyebrow { margin: 0 0 8px; color: var(--sm-red); font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.sm-team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 22px; }
+.sm-team-card { overflow: hidden; border: 1px solid #dce0df; border-radius: 8px; background: #fff; }
+.sm-team-card-photo { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--sm-light); }
+.sm-team-card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sm-team-card-body { padding: 18px; }
+.sm-team-card-body h2 { margin: 0 0 8px; font-size: 24px; }
+.sm-team-card-body h2 a { color: var(--sm-ink); }
+.sm-team-card-body h2 a:hover { color: var(--sm-red); }
+.sm-team-card-body > p:last-child { margin: 10px 0 0; color: var(--sm-muted); }
+.sm-team-role { margin: 0; color: var(--sm-blue); font-size: 14px; font-weight: 700; }
+.sm-team-profile-card { display: grid; grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 56px); align-items: center; }
+.sm-team-profile-photo { overflow: hidden; aspect-ratio: 4 / 5; border-radius: 8px; background: var(--sm-light); }
+.sm-team-profile-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sm-team-profile-content h1 { margin-bottom: 10px; }
+.sm-team-profile-content > .sm-team-role { font-size: 17px; }
+.sm-team-description { margin-top: 22px; font-size: 18px; line-height: 1.7; }
+.sm-team-details { margin: 24px 0; }
+.sm-team-details > div { padding: 14px 0; border-top: 1px solid #dce0df; }
+.sm-team-details dt { color: var(--sm-muted); font-size: 13px; }
+.sm-team-details dd { margin: 3px 0 0; font-weight: 600; }
+.sm-team-details a, .sm-team-back { color: var(--sm-blue); }
+.sm-team-back { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; }
 
 .bt-article { max-width: 740px; margin: 0 auto; }
 .bt-article-header { margin-bottom: 20px; }
@@ -341,6 +368,8 @@ body .site-footer { padding: 0; }
 .bt-share-button { gap: 8px; }
 
 @media (max-width: 760px) {
+	.sm-team-profile-card { grid-template-columns: minmax(0, 1fr); }
+	.sm-team-profile-photo { max-width: 380px; aspect-ratio: 1 / 1; }
 	.bt-related-grid { grid-template-columns: minmax(0, 1fr); }
 	.sm-public-nav.sm-menu-ready .sm-menu-toggle:not([hidden]) {
 		display: inline-flex;

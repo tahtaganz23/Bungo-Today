@@ -46,10 +46,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<a href="<?php echo esc_url( $link ); ?>" <?php if ( is_category( $slug ) ) { echo 'aria-current="page"'; } ?>><?php echo esc_html( $label ); ?></a>
 		<?php endforeach; ?>
 		<?php $about_page = get_page_by_path( 'tentang-kami' ); ?>
-		<details class="sm-nav-information <?php echo is_page( 'tentang-kami' ) ? 'is-current' : ''; ?>">
+		<details class="sm-nav-information <?php echo is_page( 'tentang-kami' ) || is_post_type_archive( 'sakral_member' ) || is_singular( 'sakral_member' ) ? 'is-current' : ''; ?>">
 			<summary><?php esc_html_e( 'Informasi', 'sakral-media' ); ?> <span aria-hidden="true">▾</span></summary>
 			<div class="sm-nav-dropdown">
 				<a href="<?php echo esc_url( $about_page ? get_permalink( $about_page ) : home_url( '/tentang-kami/' ) ); ?>" <?php if ( is_page( 'tentang-kami' ) ) { echo 'aria-current="page"'; } ?>><?php esc_html_e( 'Tentang Kami', 'sakral-media' ); ?></a>
+				<a href="<?php echo esc_url( get_post_type_archive_link( 'sakral_member' ) ?: home_url( '/tim-redaksi/' ) ); ?>" <?php if ( is_post_type_archive( 'sakral_member' ) || is_singular( 'sakral_member' ) ) { echo 'aria-current="page"'; } ?>><?php esc_html_e( 'Tim Redaksi', 'sakral-media' ); ?></a>
 			</div>
 		</details>
 	</div>
