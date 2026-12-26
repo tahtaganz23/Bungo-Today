@@ -289,6 +289,30 @@ body #page .site-content {
 .sm-team-details dd { margin: 3px 0 0; font-weight: 600; }
 .sm-team-details a, .sm-team-back { color: var(--sm-blue); }
 .sm-team-back { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; }
+.sm-not-found { max-width: 680px; margin: 0 auto; padding: 20px 0 32px; }
+.sm-not-found-code { color: #e9eceb; font-size: clamp(72px, 15vw, 150px); font-weight: 800; letter-spacing: -.08em; line-height: .9; }
+.sm-not-found > .sm-team-eyebrow { margin-top: 26px; }
+.sm-not-found h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
+.sm-not-found-description { margin: 14px 0 24px; color: var(--sm-muted); line-height: 1.6; }
+.sm-not-found-search label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.sm-not-found-search > div { display: flex; gap: 8px; }
+.sm-not-found-search input { flex: 1; min-width: 0; min-height: 48px; }
+.sm-not-found-search button, .sm-not-found-home {
+	display: inline-flex;
+	min-height: 48px;
+	align-items: center;
+	justify-content: center;
+	padding: 0 18px;
+	border: 0;
+	border-radius: 6px;
+	background: var(--sm-red);
+	color: #fff;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+.sm-not-found-search button:hover, .sm-not-found-home:hover { background: #a91e1e; color: #fff; text-decoration: none; }
+.sm-not-found-home { margin-top: 14px; background: var(--sm-blue); }
 
 .bt-article { max-width: 740px; margin: 0 auto; }
 .bt-article-header { margin-bottom: 20px; }
@@ -368,6 +392,7 @@ body .site-footer { padding: 0; }
 .bt-share-button { gap: 8px; }
 
 @media (max-width: 760px) {
+	.sm-not-found { padding: 8px 0 20px; }
 	.sm-team-profile-card { grid-template-columns: minmax(0, 1fr); }
 	.sm-team-profile-photo { max-width: 380px; aspect-ratio: 1 / 1; }
 	.bt-related-grid { grid-template-columns: minmax(0, 1fr); }
